@@ -5,14 +5,14 @@ window.TOKEN_MAXXING_SHOWCASE = {
   "startDate": "2026-08-10",
   "endDate": "2026-12-24",
   "all": {
-    "total": 14347753901,
-    "cost": 6390.89,
-    "steps": 38571,
-    "conversations": 620,
+    "total": 14376030576,
+    "cost": 6409.3,
+    "steps": 38649,
+    "conversations": 621,
     "cacheHitRate": 95.4,
     "activeDays": 63,
     "plat": {
-      "antigravity": 3294580641,
+      "antigravity": 3322857316,
       "codex": 3144717918,
       "claude": 2561864682,
       "kimi": 5346590660
@@ -20,13 +20,13 @@ window.TOKEN_MAXXING_SHOWCASE = {
   },
   "today": {
     "date": "2026-12-24",
-    "total": 606403353,
-    "cost": 287.98,
-    "steps": 2820,
-    "conversations": 58,
-    "cacheHitRate": 91.1,
+    "total": 634680028,
+    "cost": 306.4,
+    "steps": 2898,
+    "conversations": 60,
+    "cacheHitRate": 90.4,
     "plat": {
-      "antigravity": 349661070,
+      "antigravity": 377937745,
       "codex": 0,
       "claude": 154677684,
       "kimi": 102064599
@@ -214,10 +214,20 @@ window.TOKEN_MAXXING_SHOWCASE = {
       ],
       [
         22,
-        45210711,
-        17.99,
-        198,
-        45210711,
+        51221378,
+        23.09,
+        219,
+        51221378,
+        0,
+        0,
+        0
+      ],
+      [
+        23,
+        22266008,
+        13.32,
+        57,
+        22266008,
         0,
         0,
         0
@@ -847,10 +857,10 @@ window.TOKEN_MAXXING_SHOWCASE = {
     ],
     [
       "2026-12-24",
-      606403353,
-      287.98,
-      2820,
-      349661070,
+      634680028,
+      306.4,
+      2898,
+      377937745,
       0,
       154677684,
       102064599
@@ -4431,9 +4441,18 @@ window.TOKEN_MAXXING_SHOWCASE = {
       ],
       [
         22,
-        45210711,
-        198,
-        45210711,
+        51221378,
+        219,
+        51221378,
+        0,
+        0,
+        0
+      ],
+      [
+        23,
+        22266008,
+        57,
+        22266008,
         0,
         0,
         0
@@ -4459,8 +4478,8 @@ window.TOKEN_MAXXING_SHOWCASE = {
       "name": "gemini-4-neon",
       "vendor": "gemini",
       "tier": 1,
-      "tokens": 2013522090,
-      "cost": 1109.22
+      "tokens": 2027202875,
+      "cost": 1120.4
     },
     {
       "name": "gpt-5.6-sol",
@@ -4473,8 +4492,8 @@ window.TOKEN_MAXXING_SHOWCASE = {
       "name": "gemini-helium",
       "vendor": "gemini",
       "tier": 2,
-      "tokens": 874586376,
-      "cost": 247.74
+      "tokens": 889182266,
+      "cost": 254.98
     },
     {
       "name": "gpt-6.1-sol",

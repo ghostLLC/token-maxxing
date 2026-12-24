@@ -13,6 +13,7 @@
   "scripts": {
     "build:ui": "node ui/build.mjs",
     "export:showcase": "node scripts/export-showcase-data.mjs",
+    "sync:stats": "node scripts/sync-showcase.mjs",
     "start": "node server/index.mjs"
   },
   "engines": {

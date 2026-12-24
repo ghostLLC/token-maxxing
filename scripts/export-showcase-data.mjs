@@ -93,26 +93,21 @@ function extractPlatTotals(bpObj) {
   return out;
 }
 
-function main() {
-  if (!fs.existsSync(SNAPSHOT_PATH)) {
-    throw new Error(`Snapshot not found: ${SNAPSHOT_PATH}`);
-  }
-  const raw = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf8'));
-  const payload = raw.payload || raw;
-  const endDate = String(payload.todayKey || '').slice(0, 10);
+export function exportShowcaseFromPayload(payload, { startDate = START_DATE, outPath = OUT_PATH } = {}) {
+  const endDate = String(payload?.todayKey || '').slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(endDate)) {
-    throw new Error(`Invalid todayKey in snapshot: ${endDate}`);
+    throw new Error(`Invalid todayKey in payload: ${endDate}`);
   }
 
   const allRange = payload.ranges?.all;
   const todayRange = payload.ranges?.today;
   if (!allRange?.summary || !todayRange?.summary) {
-    throw new Error('Snapshot missing ranges.all or ranges.today summaries.');
+    throw new Error('Payload missing ranges.all or ranges.today summaries.');
   }
 
   const days = [];
   for (const d of payload.byDay || []) {
-    if (!d?.date || d.date < START_DATE || d.date > endDate) continue;
+    if (!d?.date || d.date < startDate || d.date > endDate) continue;
     const total = Math.round(Number(d.total) || 0);
     if (total <= 0) continue;
     const bp = d.byPlatform || {};
@@ -133,7 +128,7 @@ function main() {
   const todayHours = [];
   const byDate = payload.byDate || {};
   for (const [dk, dd] of Object.entries(byDate)) {
-    if (dk < START_DATE || dk > endDate) continue;
+    if (dk < startDate || dk > endDate) continue;
     const hrs = [];
     for (const hb of dd?.byHour || []) {
       const total = Math.round(Number(hb.t) || 0);
@@ -186,7 +181,7 @@ function main() {
     .sort((a, b) => b.tokens - a.tokens || b.cost - a.cost);
 
   const out = {
-    startDate: START_DATE,
+    startDate,
     endDate,
     all: {
       total: Math.round(Number(allRange.summary.total) || 0),
@@ -216,10 +211,22 @@ function main() {
     '/* Auto-generated aggregate-only showcase snapshot (zero PII, zero paths, zero titles).\n' +
     ' * Refresh via: npm run export:showcase\n' +
     ' */\n';
-  fs.writeFileSync(OUT_PATH, `${banner}window.TOKEN_MAXXING_SHOWCASE = ${JSON.stringify(out, null, 2)};\n`, 'utf8');
+  fs.writeFileSync(outPath, `${banner}window.TOKEN_MAXXING_SHOWCASE = ${JSON.stringify(out, null, 2)};\n`, 'utf8');
+  return out;
+}
+
+export function exportShowcaseFromSnapshotFile(snapshotPath = SNAPSHOT_PATH, opts = {}) {
+  if (!fs.existsSync(snapshotPath)) {
+    throw new Error(`Snapshot not found: ${snapshotPath}`);
+  }
+  const raw = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'));
+  return exportShowcaseFromPayload(raw.payload || raw, opts);
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  const out = exportShowcaseFromSnapshotFile(SNAPSHOT_PATH, { startDate: START_DATE, outPath: OUT_PATH });
   console.log(
     `Exported ${OUT_PATH}: ${out.all.total.toLocaleString('en-US')} tokens, $${out.all.cost.toFixed(2)}, ${out.days.length} active days (${out.startDate}..${out.endDate}), ${out.models.length} models`
   );
 }
-
-main();
