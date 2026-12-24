@@ -1,0 +1,12 @@
+{
+  "name": "token-dashboard",
+  "displayName": "Token Maxxing",
+  "version": "2.0.0",
+  "description": "Token Maxxing: unified live AI CLI Quota, Token & API-equivalent Cost dashboard for Antigravity, OpenAI Codex, Claude Code, and Kimi.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Token Maxxing 查看全部 CLI 额度和消耗",
+    "看看 Antigravity 和 Codex 当前各剩多少额度",
+    "对比一下我近期各平台模型的 Token 消耗"
+  ]
+}

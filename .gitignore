@@ -1,0 +1,9 @@
+node_modules/
+.dashboard-snapshot.json
+.dashboard-snapshot.json.tmp.*
+.cursor-about-cache.json
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

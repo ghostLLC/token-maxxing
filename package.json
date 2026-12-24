@@ -1,0 +1,27 @@
+﻿{
+  "name": "token-maxxing",
+  "version": "2.0.0",
+  "description": "Token Maxxing: unified local-first AI CLI quota, token & API-equivalent cost dashboard (MCP App plugin for Antigravity).",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ghostLLC/token-maxxing.git"
+  },
+  "homepage": "https://ghostllc.github.io/token-maxxing/",
+  "scripts": {
+    "build:ui": "node ui/build.mjs",
+    "start": "node server/index.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "latest",
+    "esbuild": "^0.25.0"
+  }
+}
