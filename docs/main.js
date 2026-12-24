@@ -20,11 +20,11 @@
       'hero.title': 'See every AI CLI quota.<br><span class="hl">Route work where quota is fresh.</span>',
       'hero.pitch': 'Token Maxxing tracks live 0-token quotas, heatmaps and costs locally. Pair it with the optional Dispatch skill to route tasks safely with model locks and sandboxes.',
       'hero.ctaInstall': 'Install in 30 seconds', 'hero.ctaDispatch': 'Try quota-aware routing',
-      'hero.meta': 'MIT · Node 20+ · Local-first, zero telemetry · Preview demo with synthetic data',
+      'hero.meta': 'MIT · Node 20+ · Local-first, zero telemetry',
       'hero.scroll': 'Scroll to explore',
-      'stage.hint': 'Observe quotas → Dispatch → Guard burn',
-      'stage.tipKpi': 'Click a KPI card to flip', 'stage.tipJump': 'Click any panel to explore',
-      'ov.heat': 'ACTIVITY · 26 WEEKS', 'ov.quotas': '5H LIVE QUOTAS', 'ov.vendors': 'VENDOR SHARE · TOKEN & COST', 'ov.open': 'Explore ›',
+      'stage.hint': 'Author’s Track Record',
+      'stage.tipKpi': 'Auto-cycles All / 1D · Click to flip', 'stage.tipJump': 'Click any panel to explore',
+      'ov.heat': 'ACTIVITY · AUG 10 – DEC 24', 'ov.quotas': '5H LIVE QUOTAS', 'ov.vendors': 'VENDOR SHARE · TOKEN & COST', 'ov.open': 'Explore ›',
 
       's1.kicker': '01 · Observe quotas', 's1.title': 'CLI names fill like liquid buckets.',
       's1.sub': 'Each wordmark fills bottom-up with remaining 5-hour quota, paired with weekly or monthly windows. Scenarios sync live into the Dispatch router next.',
@@ -73,12 +73,13 @@
       'inst.req': 'Requires Node.js 20+ (22+ recommended) and at least one supported CLI signed in.',
 
       'foot.tag': 'Local-first AI CLI observability & optional dispatch.', 'foot.license': 'MIT License', 'foot.source': 'Source', 'foot.security': 'Security', 'foot.issues': 'Issues',
-      'foot.disclaimer': 'Not affiliated with Google, OpenAI, Anthropic, Moonshot AI or DeepSeek. Demo figures and dispatch commands are synthetic.',
+      'foot.disclaimer': 'Not affiliated with Google, OpenAI, Anthropic, Moonshot AI or DeepSeek.',
 
       's.tokAll': 'All-time tokens', 's.tokToday': 'Today’s tokens', 's.costAll': 'All-time cost', 's.costToday': 'Today’s cost', 's.avg': 'Avg per call',
+      's.cacheHit': 'cache hit', 's.sessions': 'sessions',
       's.flipHintAll': 'Click to see today', 's.flipHintToday': 'Click to see all-time',
       's.heatDay': 'Day', 's.heatWeek': 'Week', 's.heatMonth': 'Month', 's.heatAria': 'Token heatmap. Click blank space to cycle Day, Week and Month.',
-      's.hmRangeDay': 'TOKEN HEATMAP · 35 WEEKS · DAY VIEW', 's.hmRangeWeek': 'TOKEN HEATMAP · 35 WEEKS · WEEK VIEW', 's.hmRangeMonth': 'TOKEN HEATMAP · 9 MONTHS · MONTH VIEW',
+      's.hmRangeDay': 'TOKEN HEATMAP · {w} WEEKS · DAY VIEW', 's.hmRangeWeek': 'TOKEN HEATMAP · {w} WEEKS · WEEK VIEW', 's.hmRangeMonth': 'TOKEN HEATMAP · {m} MONTHS · MONTH VIEW',
       's.tokDist': 'Token share', 's.costDist': 'Cost share', 's.tokUnit': 'Tokens', 's.costUnit': 'API-equiv USD',
       's.back': 'Back to vendors', 's.live': 'Live', 's.low': 'Low', 's.left': 'left',
       's.q5h': '5-hour', 's.qweek': 'Weekly', 's.qmonth': 'Monthly', 's.calls': 'calls', 's.noData': 'No usage', 's.fill': '5h remaining'
@@ -92,11 +93,11 @@
       'hero.title': '本地看清所有 AI CLI 额度，<br><span class="hl">按余量把任务派给最合适的 CLI。</span>',
       'hero.pitch': 'Token Maxxing 本地实时追踪 0 Token 额度、热力图与费用；搭配可选的 External CLI Dispatch Skill，在锁模型与沙箱护栏下安全委派任务。',
       'hero.ctaInstall': '30 秒安装', 'hero.ctaDispatch': '体验额度感知路由',
-      'hero.meta': 'MIT · Node 20+ · 本地优先，零遥测 · 示例演示数据',
+      'hero.meta': 'MIT · Node 20+ · 本地优先，零遥测',
       'hero.scroll': '向下滑动探索',
-      'stage.hint': '观察额度 → 安全调度 → 控制消耗',
-      'stage.tipKpi': '点击数字卡片翻转', 'stage.tipJump': '点击任一模块直达详情',
-      'ov.heat': '活跃度 · 近 26 周', 'ov.quotas': '5 小时实时额度', 'ov.vendors': '厂商分布 · TOKEN 与费用', 'ov.open': '展开 ›',
+      'stage.hint': '作者实测战绩',
+      'stage.tipKpi': '自动轮播累计 / 今日 · 点击手动切换', 'stage.tipJump': '点击任一模块直达详情',
+      'ov.heat': '活跃记录 · 8月10日至今', 'ov.quotas': '5 小时实时额度', 'ov.vendors': '厂商分布 · TOKEN 与费用', 'ov.open': '展开 ›',
 
       's1.kicker': '01 · 观察额度', 's1.title': '每个 CLI 名字就是一只液面水桶。',
       's1.sub': '品牌字标按 5 小时剩余额度自下而上填充，并联动到下一页的 Dispatch 路由决策。',
@@ -145,12 +146,13 @@
       'inst.req': '需要 Node.js 20+（推荐 22+），并至少登录一个受支持的 CLI。',
 
       'foot.tag': '本地优先的 AI CLI 观测与可选调度。', 'foot.license': 'MIT 许可', 'foot.source': '源码', 'foot.security': '安全', 'foot.issues': '反馈',
-      'foot.disclaimer': '与 Google、OpenAI、Anthropic、月之暗面、DeepSeek 均无隶属关系。本页演示数据与调度命令均为虚构。',
+      'foot.disclaimer': '与 Google、OpenAI、Anthropic、月之暗面、DeepSeek 均无隶属关系。',
 
       's.tokAll': '全平台累计 Token', 's.tokToday': '今日全平台 Token', 's.costAll': '累计费用', 's.costToday': '今日费用', 's.avg': '单次均价',
+      's.cacheHit': '缓存命中', 's.sessions': '会话',
       's.flipHintAll': '点击查看今日', 's.flipHintToday': '点击查看累计',
       's.heatDay': '日', 's.heatWeek': '周', 's.heatMonth': '月', 's.heatAria': 'Token 热力图。点击空白处切换日、周、月视图。',
-      's.hmRangeDay': 'TOKEN 热力图 · 近 35 周 · 日视图', 's.hmRangeWeek': 'TOKEN 热力图 · 近 35 周 · 周视图', 's.hmRangeMonth': 'TOKEN 热力图 · 近 9 个月 · 月视图',
+      's.hmRangeDay': 'TOKEN 热力图 · 近 {w} 周 · 日视图', 's.hmRangeWeek': 'TOKEN 热力图 · 近 {w} 周 · 周视图', 's.hmRangeMonth': 'TOKEN 热力图 · 近 {m} 个月 · 月视图',
       's.tokDist': 'Token 分布', 's.costDist': '费用分布', 's.tokUnit': 'Token', 's.costUnit': 'API 等效美元',
       's.back': '返回厂商总览', 's.live': '在线', 's.low': '偏低', 's.left': '剩余',
       's.q5h': '5小时额度', 's.qweek': '周额度', 's.qmonth': '月额度', 's.calls': '次调用', 's.noData': '无消耗记录', 's.fill': '5h 额度剩余'
@@ -204,75 +206,99 @@
       : ('Resets in ' + (days > 0 ? days + 'd ' + hours + 'h' : hours > 0 ? hours + 'h ' + rem + 'm' : rem + 'm'));
   }
 
-  /* Seeded synthetic data */
-  function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; var x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
-  var NOW = new Date(), TODAY = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
+  /* Real aggregate-only author showcase snapshot (from docs/showcase-data.js) */
+  function parseKey(k) { var p = String(k || '').split('-').map(Number); return new Date(p[0] || 2026, (p[1] || 1) - 1, p[2] || 1); }
+  function mondayOf(d) { var dow = (d.getDay() + 6) % 7; return new Date(d.getFullYear(), d.getMonth(), d.getDate() - dow); }
   var PLATFORM_KEYS = ['antigravity', 'codex', 'claude', 'kimi'];
   var PLATFORM_LABEL = { antigravity: 'Antigravity', codex: 'Codex', claude: 'Claude', kimi: 'Kimi' };
   var PLATFORM_COLOR = { antigravity: 'var(--p-agy)', codex: 'var(--p-codex)', claude: 'var(--p-claude)', kimi: 'var(--p-kimi)' };
-  var HR_W = [0.05, 0.02, 0.01, 0, 0, 0, 0.15, 0.55, 1.15, 1.85, 2.3, 1.75, 0.65, 1.25, 2.45, 2.7, 2.15, 1.5, 0.85, 1.1, 1.6, 0.9, 0.35, 0.12];
-
-  var DATA = (function () {
-    var rand = mulberry32(20261224), byDay = new Map(), rowsAsc = [];
-    var all = { total: 0, steps: 0, plat: { antigravity: 0, codex: 0, claude: 0, kimi: 0 } };
-    for (var i = 290; i >= 0; i--) {
-      var d = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() - i);
-      var wknd = d.getDay() === 0 || d.getDay() === 6, prog = 1 - i / 290;
-      var total = i === 0 ? 38204117 : (rand() > (wknd ? 0.3 : 0.06) + (1 - prog) * 0.12 ? Math.round((4.2e6 + prog * prog * 24e6) * Math.exp((rand() - 0.5) * 1.45) * (wknd ? 0.45 : 1)) : 0);
-      var mix = { antigravity: 0.31 + rand() * 0.2, codex: 0.21 + rand() * 0.13, claude: 0.15 + rand() * 0.12, kimi: 0.06 + rand() * 0.08 };
-      var ms = mix.antigravity + mix.codex + mix.claude + mix.kimi, plat = {};
-      PLATFORM_KEYS.forEach(function (k) { plat[k] = Math.round((total * mix[k]) / ms); });
-      var steps = total > 0 ? Math.round(total / (54000 + rand() * 28000)) : 0, hours = [];
-      if (total > 0) {
-        var maxHr = i === 0 ? Math.max(11, Math.min(23, NOW.getHours())) : 23, ws = [], wSum = 0;
-        for (var h = 0; h <= maxHr; h++) { var w = HR_W[h] * (0.45 + rand() * 1.15); if (w < 0.08 && i !== 0) w = 0; ws.push(w); wSum += w; }
-        if (wSum <= 0) { ws[10] = 1; wSum = 1; }
-        for (var h2 = 0; h2 < 24; h2++) {
-          var hv = h2 <= maxHr ? Math.round((total * ws[h2]) / wSum) : 0, hp = {};
-          var hm = { antigravity: plat.antigravity * (0.65 + rand() * 0.7), codex: plat.codex * (0.65 + rand() * 0.7), claude: plat.claude * (0.65 + rand() * 0.7), kimi: plat.kimi * (0.65 + rand() * 0.7) };
-          var hs = hm.antigravity + hm.codex + hm.claude + hm.kimi || 1;
-          PLATFORM_KEYS.forEach(function (k) { hp[k] = Math.round((hv * hm[k]) / hs); });
-          hours.push({ h: h2, total: hv, steps: hv > 0 ? Math.max(1, Math.round(hv / 62000)) : 0, plat: hp });
-        }
-      }
-      var row = { date: d, key: dateKey(d), total: total, steps: steps, plat: plat, hours: hours };
-      byDay.set(row.key, row); rowsAsc.push(row); all.total += total; all.steps += steps;
-      PLATFORM_KEYS.forEach(function (k) { all.plat[k] += plat[k]; });
-    }
-    return { byDay: byDay, rowsAsc: rowsAsc, all: all, today: byDay.get(dateKey(TODAY)) };
+  var SHOWCASE = window.TOKEN_MAXXING_SHOWCASE || {
+    startDate: '2026-08-10', endDate: '2026-12-24',
+    all: { total: 0, cost: 0, steps: 0, conversations: 0, cacheHitRate: 0, activeDays: 0, plat: { antigravity: 0, codex: 0, claude: 0, kimi: 0 } },
+    today: { date: '2026-12-24', total: 0, cost: 0, steps: 0, conversations: 0, cacheHitRate: 0, plat: { antigravity: 0, codex: 0, claude: 0, kimi: 0 }, hours: [] },
+    days: [], dayHours: {}, models: []
+  };
+  var START_DATE = parseKey(SHOWCASE.startDate || '2026-08-10');
+  var TODAY = parseKey(SHOWCASE.endDate || '2026-12-24');
+  var START_MONDAY = mondayOf(START_DATE);
+  var END_MONDAY = mondayOf(TODAY);
+  var TOTAL_WEEKS = Math.max(1, Math.round((END_MONDAY.getTime() - START_MONDAY.getTime()) / (7 * 86400000)) + 1);
+  var MONTH_BUCKETS = (function () {
+    var out = [], cur = new Date(START_DATE.getFullYear(), START_DATE.getMonth(), 1), endM = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+    while (cur <= endM) { out.push(new Date(cur.getFullYear(), cur.getMonth(), 1)); cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); }
+    return out;
   })();
 
-  var MODELS = [
-    { name: 'claude-opus-5', vendor: 'claude', tier: 0, share: 0.168, rate: 4.1 },
-    { name: 'claude-sonnet-5', vendor: 'claude', tier: 1, share: 0.118, rate: 2.05 },
-    { name: 'claude-haiku-4.5', vendor: 'claude', tier: 2, share: 0.024, rate: 0.62 },
-    { name: 'gpt-5.5-codex', vendor: 'gpt', tier: 0, share: 0.142, rate: 1.55 },
-    { name: 'gpt-5.5', vendor: 'gpt', tier: 1, share: 0.088, rate: 1.8 },
-    { name: 'gpt-5-mini', vendor: 'gpt', tier: 2, share: 0.031, rate: 0.31 },
-    { name: 'gemini-3-pro', vendor: 'gemini', tier: 0, share: 0.162, rate: 1.48 },
-    { name: 'gemini-3-flash', vendor: 'gemini', tier: 1, share: 0.071, rate: 0.26 },
-    { name: 'gemini-2.5-flash-lite', vendor: 'gemini', tier: 2, share: 0.012, rate: 0.08 },
-    { name: 'kimi-k3', vendor: 'kimi', tier: 0, share: 0.081, rate: 0.72 },
-    { name: 'kimi-k2.5', vendor: 'kimi', tier: 1, share: 0.027, rate: 0.46 },
-    { name: 'deepseek-v4', vendor: 'deepseek', tier: 0, share: 0.049, rate: 0.36 },
-    { name: 'deepseek-v4-flash', vendor: 'deepseek', tier: 1, share: 0.027, rate: 0.12 }
-  ];
+  var DATA = (function () {
+    var byDay = new Map(), rowsAsc = [];
+    var dayHoursMap = SHOWCASE.dayHours || {};
+    (SHOWCASE.days || []).forEach(function (arr) {
+      var dk = arr[0], d = parseKey(dk);
+      var hrLookup = {};
+      (dayHoursMap[dk] || []).forEach(function (h) {
+        hrLookup[h[0]] = { h: h[0], total: h[1], steps: h[2], plat: { antigravity: h[3], codex: h[4], claude: h[5], kimi: h[6] } };
+      });
+      var hours = [];
+      for (var hr = 0; hr < 24; hr++) {
+        hours.push(hrLookup[hr] || { h: hr, total: 0, steps: 0, plat: { antigravity: 0, codex: 0, claude: 0, kimi: 0 } });
+      }
+      var row = {
+        date: d, key: dk, total: arr[1], cost: arr[2], steps: arr[3],
+        plat: { antigravity: arr[4], codex: arr[5], claude: arr[6], kimi: arr[7] },
+        hours: hours
+      };
+      byDay.set(dk, row); rowsAsc.push(row);
+    });
+    rowsAsc.sort(function (a, b) { return a.key < b.key ? -1 : a.key > b.key ? 1 : 0; });
+    var todayHrLookup = {};
+    (SHOWCASE.today.hours || []).forEach(function (h) {
+      todayHrLookup[h[0]] = { h: h[0], total: h[1], cost: h[2], steps: h[3], plat: { antigravity: h[4], codex: h[5], claude: h[6], kimi: h[7] } };
+    });
+    var todayHoursArr = [];
+    for (var th = 0; th < 24; th++) {
+      todayHoursArr.push(todayHrLookup[th] || { h: th, total: 0, cost: 0, steps: 0, plat: { antigravity: 0, codex: 0, claude: 0, kimi: 0 } });
+    }
+    var todayRow = byDay.get(SHOWCASE.endDate) || {
+      date: TODAY, key: SHOWCASE.endDate, total: SHOWCASE.today.total, cost: SHOWCASE.today.cost, steps: SHOWCASE.today.steps,
+      plat: SHOWCASE.today.plat, hours: todayHoursArr
+    };
+    return {
+      byDay: byDay, rowsAsc: rowsAsc,
+      all: SHOWCASE.all,
+      today: Object.assign({}, SHOWCASE.today, { hoursFull: todayHoursArr }),
+      todayRow: todayRow
+    };
+  })();
+
   var VENDOR_META = {
-    claude: { label: 'Claude', swatch: 'var(--vc-claude-1)', shades: ['var(--vc-claude-0)', 'var(--vc-claude-1)', 'var(--vc-claude-2)'] },
-    gpt: { label: 'GPT', swatch: 'var(--vc-gpt-1)', shades: ['var(--vc-gpt-0)', 'var(--vc-gpt-1)', 'var(--vc-gpt-2)'] },
-    gemini: { label: 'Gemini', swatch: 'var(--vc-gemini-1)', shades: ['var(--vc-gemini-0)', 'var(--vc-gemini-1)', 'var(--vc-gemini-2)'] },
     kimi: { label: 'Kimi', swatch: 'var(--vc-kimi-0)', shades: ['var(--vc-kimi-0)', 'var(--vc-kimi-2)'] },
+    gemini: { label: 'Gemini', swatch: 'var(--vc-gemini-1)', shades: ['var(--vc-gemini-0)', 'var(--vc-gemini-1)', 'var(--vc-gemini-2)', 'var(--vc-gemini-3)', 'var(--vc-gemini-4)'] },
+    gpt: { label: 'GPT', swatch: 'var(--vc-gpt-1)', shades: ['var(--vc-gpt-0)', 'var(--vc-gpt-1)', 'var(--vc-gpt-2)', 'var(--vc-gpt-3)'] },
+    claude: { label: 'Claude', swatch: 'var(--vc-claude-1)', shades: ['var(--vc-claude-0)', 'var(--vc-claude-1)', 'var(--vc-claude-2)'] },
     deepseek: { label: 'DeepSeek', swatch: 'var(--vc-deepseek-0)', shades: ['var(--vc-deepseek-0)', 'var(--vc-deepseek-1)'] }
   };
-  var COST_ALL = 0;
-  var MODEL_ROWS = MODELS.map(function (m) {
-    var tokens = Math.round(DATA.all.total * m.share), cost = (tokens / 1e6) * m.rate;
-    COST_ALL += cost;
-    return { name: m.name, vendor: m.vendor, tier: m.tier, tokens: tokens, cost: cost, color: VENDOR_META[m.vendor].shades[m.tier] };
-  });
-  var COST_TODAY = (DATA.today.total / 1e6) * (COST_ALL / (DATA.all.total / 1e6)) * 1.08;
+  var COST_ALL = SHOWCASE.all.cost || 0;
+  var COST_TODAY = SHOWCASE.today.cost || 0;
+  var MODEL_ROWS = (function () {
+    var byVT = {};
+    var rows = (SHOWCASE.models || []).slice();
+    rows.forEach(function (m) { var k = m.vendor + ':' + m.tier; if (!byVT[k]) byVT[k] = []; byVT[k].push(m); });
+    var colorByName = {};
+    Object.keys(byVT).forEach(function (k) {
+      var arr = byVT[k].sort(function (a, b) { return b.tokens - a.tokens; });
+      var meta = VENDOR_META[arr[0].vendor];
+      var shades = meta ? meta.shades : ['var(--accent)'];
+      arr.forEach(function (m, idx) {
+        var baseIdx = Math.min(shades.length - 1, m.tier + (idx % 2 === 1 && m.tier + 1 < shades.length ? 1 : 0));
+        colorByName[m.name] = shades[baseIdx];
+      });
+    });
+    return rows.map(function (m) {
+      return { name: m.name, vendor: m.vendor, tier: m.tier, tokens: m.tokens, cost: m.cost, color: colorByName[m.name] || VENDOR_META[m.vendor].swatch };
+    });
+  })();
 
-  var MIN = 60000, HOUR = 3600000, DAY = 86400000;
+  var NOW = new Date(), MIN = 60000, HOUR = 3600000, DAY = 86400000;
   var SCENARIOS = {
     fresh: [
       { key: 'antigravity', name: 'Antigravity', brand: 'brand-agy', plan: 'PRO', buckets: [{ w: 'weekly', pct: 96.4, reset: 6 * DAY + 18 * HOUR }, { w: '5h', pct: 94.0, reset: 4 * HOUR + 42 * MIN }] },
@@ -394,36 +420,96 @@
     };
   }
 
-  /* Slide 0 */
+  /* Slide 0 — KPIs with animated All-Time ↔ Today auto-cycling */
   var kpi = { token: 'all', cost: 'all' }, flap = null;
+  var kpiCycleTimer = null, kpiPauseUntil = 0, kpiHovered = false, prevCostScope = 'all';
+  var KPI_CYCLE_MS = 4800;
+  function replayAnim(el, cls) { if (!el || reduceMotion()) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
   function sparkSvg(vals, id, col) {
     var run = 0, cum = vals.map(function (v) { run += v; return run; }); if (cum.length < 2) cum.unshift(0);
     var max = Math.max.apply(null, cum.concat([0]));
     var pts = cum.map(function (v, i) { return [(i / (cum.length - 1)) * 200, max > 0 ? 2 + (1 - v / max) * 16 : 18]; });
     return '<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + col + '" stop-opacity="0.25"/><stop offset="100%" stop-color="' + col + '" stop-opacity="0"/></linearGradient></defs><path d="M 0 20 ' + pts.map(function (p) { return 'L ' + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ') + ' L 200 20 Z" fill="url(#' + id + ')"/><polyline points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="none" stroke="' + col + '" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
   }
-  function renderKpis(instant) {
+  function setKpiChip(chipId, scope) {
+    var chip = document.getElementById(chipId); if (!chip) return;
+    chip.querySelectorAll('[data-kseg]').forEach(function (i) { i.classList.toggle('is-on', i.getAttribute('data-kseg') === scope); });
+  }
+  function renderKpis(instant, opts) {
+    opts = opts || {};
     var tt = kpi.token === 'today', ct = kpi.cost === 'today';
-    document.getElementById('kpi-token-label').textContent = t(tt ? 's.tokToday' : 's.tokAll');
+    var tokChanged = Boolean(opts.tokChanged), costChanged = Boolean(opts.costChanged);
+    var tokLabelEl = document.getElementById('kpi-token-label'), tokSubEl = document.getElementById('kpi-token-sub'), tokSparkEl = document.getElementById('kpi-token-spark');
+    tokLabelEl.textContent = t(tt ? 's.tokToday' : 's.tokAll');
+    setKpiChip('kpi-token-chip', kpi.token);
     var p = tt ? DATA.today.plat : DATA.all.plat;
-    document.getElementById('kpi-token-sub').innerHTML = '<span>AGY <strong>' + fmtCompact1(p.antigravity) + '</strong></span><span>Codex <strong>' + fmtCompact1(p.codex) + '</strong></span><span>Claude <strong>' + fmtCompact1(p.claude) + '</strong></span><span>Kimi <strong>' + fmtCompact1(p.kimi) + '</strong></span>';
+    tokSubEl.innerHTML = '<span>AGY <strong>' + fmtCompact1(p.antigravity) + '</strong></span><span>Codex <strong>' + fmtCompact1(p.codex) + '</strong></span><span>Claude <strong>' + fmtCompact1(p.claude) + '</strong></span><span>Kimi <strong>' + fmtCompact1(p.kimi) + '</strong></span>';
     if (!flap) flap = new SplitFlap(document.getElementById('kpi-token-flap'));
     flap.update(tt ? DATA.today.total : DATA.all.total, instant);
-    var hrs = DATA.today.hours.map(function (h) { return h.total; }).slice(0, Math.max(12, NOW.getHours() + 1));
-    var days = DATA.rowsAsc.map(function (r) { return r.total; });
-    document.getElementById('kpi-token-spark').innerHTML = sparkSvg(tt ? hrs : days, 'g-tok', 'var(--accent)');
-    var cost = ct ? COST_TODAY : COST_ALL, steps = ct ? DATA.today.steps : DATA.all.steps;
-    document.getElementById('kpi-cost-label').textContent = t(ct ? 's.costToday' : 's.costAll');
-    document.getElementById('kpi-cost-val').textContent = fmtUsd(cost);
-    document.getElementById('kpi-cost-meta').innerHTML = '<span>' + esc(t('s.avg')) + ' <strong>' + fmtUsd(cost / Math.max(1, steps)) + '</strong></span><span>' + fmtExact(steps) + ' ' + esc(t('s.calls')) + '</span>';
-    document.getElementById('kpi-cost-spark').innerHTML = sparkSvg(ct ? hrs : days, 'g-cost', 'var(--ok)');
+    var tokHrs = DATA.today.hoursFull.map(function (h) { return h.total; });
+    var tokDays = DATA.rowsAsc.map(function (r) { return r.total; });
+    tokSparkEl.innerHTML = sparkSvg(tt ? tokHrs : tokDays, 'g-tok', 'var(--accent)');
+    if (tokChanged) {
+      replayAnim(tokLabelEl, 'is-swap'); replayAnim(tokSubEl, 'is-swap'); replayAnim(tokSparkEl, 'is-swap');
+      var tc = document.getElementById('kpi-token'); if (tc && !reduceMotion()) { tc.classList.add('is-cycling'); clearTimeout(tc._ct); tc._ct = setTimeout(function () { tc.classList.remove('is-cycling'); }, 520); }
+    }
+
+    var cost = ct ? COST_TODAY : COST_ALL;
+    var steps = ct ? DATA.today.steps : DATA.all.steps;
+    var convs = ct ? DATA.today.conversations : DATA.all.conversations;
+    var hit = ct ? DATA.today.cacheHitRate : DATA.all.cacheHitRate;
+    var costLabelEl = document.getElementById('kpi-cost-label'), costValEl = document.getElementById('kpi-cost-val'), costMetaEl = document.getElementById('kpi-cost-meta'), costSparkEl = document.getElementById('kpi-cost-spark');
+    costLabelEl.textContent = t(ct ? 's.costToday' : 's.costAll');
+    setKpiChip('kpi-cost-chip', kpi.cost);
+    costValEl.textContent = fmtUsd(cost);
+    costMetaEl.innerHTML = '<span><strong>' + hit.toFixed(1) + '%</strong> ' + esc(t('s.cacheHit')) + '</span><span>' + fmtExact(steps) + ' ' + esc(t('s.calls')) + '</span><span>' + fmtExact(convs) + ' ' + esc(t('s.sessions')) + '</span>';
+    var costHrs = DATA.today.hoursFull.map(function (h) { return h.cost || 0; });
+    var costDays = DATA.rowsAsc.map(function (r) { return r.cost || 0; });
+    costSparkEl.innerHTML = sparkSvg(ct ? costHrs : costDays, 'g-cost', 'var(--ok)');
+    if (costChanged || (!instant && prevCostScope !== kpi.cost)) {
+      var rollCls = ct ? 'is-swap-up' : 'is-swap-down';
+      costValEl.classList.remove('is-swap-up', 'is-swap-down'); void costValEl.offsetWidth; if (!reduceMotion()) costValEl.classList.add(rollCls);
+      replayAnim(costLabelEl, 'is-swap'); replayAnim(costMetaEl, 'is-swap'); replayAnim(costSparkEl, 'is-swap');
+      var cc = document.getElementById('kpi-cost'); if (cc && !reduceMotion()) { cc.classList.add('is-cycling'); clearTimeout(cc._ct); cc._ct = setTimeout(function () { cc.classList.remove('is-cycling'); }, 520); }
+    }
+    prevCostScope = kpi.cost;
+    var ktEl = document.getElementById('kpi-token'), kcEl = document.getElementById('kpi-cost');
+    if (ktEl) ktEl.setAttribute('aria-pressed', String(tt));
+    if (kcEl) kcEl.setAttribute('aria-pressed', String(ct));
+  }
+  function startKpiAutoCycle() {
+    if (kpiCycleTimer) clearInterval(kpiCycleTimer);
+    kpiCycleTimer = setInterval(function () {
+      if (reduceMotion() || document.hidden || kpiHovered || activeSlide !== 0 || Date.now() < kpiPauseUntil) return;
+      var next = (kpi.token === 'all' && kpi.cost === 'all') ? 'today' : 'all';
+      var tokChanged = kpi.token !== next, costChanged = kpi.cost !== next;
+      kpi.token = next; kpi.cost = next;
+      renderKpis(false, { tokChanged: tokChanged, costChanged: costChanged });
+    }, KPI_CYCLE_MS);
   }
   function renderOverviewMinis() {
-    var hg = document.getElementById('ov-heat-grid');
+    var hg = document.getElementById('ov-heat-grid'), hm = document.getElementById('ov-heat-months');
     if (hg) {
-      var W = 26, dow = (TODAY.getDay() + 6) % 7, tk = dateKey(TODAY), start = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() - dow - (W - 1) * 7), cells = [], vals = [];
-      for (var w = 0; w < W; w++) for (var r = 0; r < 7; r++) { var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + r), k = dateKey(d), fut = k > tk, v = !fut && DATA.byDay.get(k) ? DATA.byDay.get(k).total : 0; cells.push({ fut: fut, v: v }); if (!fut) vals.push(v); }
-      var lv = quantileLv(vals); hg.innerHTML = cells.map(function (c) { return c.fut ? '<i class="is-future"></i>' : '<i data-level="' + lv(c.v) + '"></i>'; }).join('');
+      var tk = SHOWCASE.endDate, cells = [], vals = [], labels = [], lc = -3, lm = -1;
+      for (var w = 0; w < TOTAL_WEEKS; w++) {
+        var fom = null;
+        for (var r = 0; r < 7; r++) {
+          var d = new Date(START_MONDAY.getFullYear(), START_MONDAY.getMonth(), START_MONDAY.getDate() + w * 7 + r);
+          var k = dateKey(d), fut = k > tk, pre = d < START_DATE;
+          var v = (!fut && !pre && DATA.byDay.get(k)) ? DATA.byDay.get(k).total : 0;
+          cells.push({ hidden: fut || pre, v: v }); if (!fut && !pre) vals.push(v);
+          if (!fut && !pre && d.getDate() === 1) fom = d.getMonth();
+        }
+        if (w === 0) { labels.push({ col: 1, m: START_DATE.getMonth() }); lc = 1; lm = START_DATE.getMonth(); }
+        else if (fom !== null && fom !== lm && w + 1 - lc >= 3) { labels.push({ col: w + 1, m: fom }); lc = w + 1; lm = fom; }
+      }
+      var lv = quantileLv(vals);
+      hg.style.gridTemplateColumns = 'repeat(' + TOTAL_WEEKS + ', minmax(0, 1fr))';
+      hg.innerHTML = cells.map(function (c) { return c.hidden ? '<i class="is-future"></i>' : '<i data-level="' + lv(c.v) + '"></i>'; }).join('');
+      if (hm) {
+        hm.style.gridTemplateColumns = 'repeat(' + TOTAL_WEEKS + ', minmax(0, 1fr))';
+        hm.innerHTML = labels.map(function (l) { return '<span style="grid-column:' + l.col + '">' + monthLabel(l.m) + '</span>'; }).join('');
+      }
     }
     var qs = document.getElementById('ov-quota-strip');
     if (qs) qs.innerHTML = SCENARIOS[activeScenario].map(function (q) {
@@ -433,7 +519,7 @@
     var vs = document.getElementById('ov-vendor-strip');
     if (vs) {
       var tok = buildVendorGroups('token'), cost = buildVendorGroups('cost');
-      var rw = function (l, g, txt) { return '<div class="ov-stack-row"><span class="ov-stack-lbl">' + l + '</span><div class="ov-stack-bar">' + g.groups.map(function (v) { return '<i style="width:' + v.pct.toFixed(2) + '%;background:' + v.swatch + '"></i>'; }).join('') + '</div><span class="ov-stack-val">' + esc(txt) + '</span></div>'; };
+      var rw = function (l, g, txt) { return '<div class="ov-stack-row"><span class="ov-stack-lbl">' + l + '</span><div class="ov-stack-bar">' + g.groups.map(function (v) { return '<i title="' + esc(v.label + ' ' + v.pct.toFixed(1) + '%') + '" style="width:' + v.pct.toFixed(2) + '%;background:' + v.swatch + '"></i>'; }).join('') + '</div><span class="ov-stack-val">' + esc(txt) + '</span></div>'; };
       vs.innerHTML = rw('TOK', tok, fmtCompact1(tok.grand)) + rw('USD', cost, fmtUsdDonut(cost.grand));
     }
   }
@@ -584,17 +670,20 @@
     });
   }
 
-  /* Slide 3: Heatmap & Bars */
-  var heat = { mode: 'day', selectedKey: dateKey(TODAY), selectedRange: null, barMode: 'hourly', items: [] };
+  /* Slide 3: Heatmap & Bars (Aug 10 – present, real aggregate history) */
+  var heat = { mode: 'day', selectedKey: SHOWCASE.endDate, selectedRange: null, barMode: 'hourly', items: [] };
   var HMODES = ['day', 'week', 'month'];
   function renderHeatmapAndBars(anim) {
     var hmHost = document.getElementById('hm-host'); if (!hmHost) return; hideTip();
-    var weeks = 35, tk = dateKey(TODAY);
-    document.getElementById('hm-range-label').textContent = t(heat.mode === 'day' ? 's.hmRangeDay' : heat.mode === 'week' ? 's.hmRangeWeek' : 's.hmRangeMonth');
+    var weeks = TOTAL_WEEKS, tk = SHOWCASE.endDate;
+    var rangeLblKey = heat.mode === 'day' ? 's.hmRangeDay' : heat.mode === 'week' ? 's.hmRangeWeek' : 's.hmRangeMonth';
+    document.getElementById('hm-range-label').textContent = t(rangeLblKey).replace('{w}', String(weeks)).replace('{m}', String(MONTH_BUCKETS.length));
     heat.items = []; var html = '';
     if (heat.mode === 'month') {
-      var M = 9, bks = [];
-      for (var i = M - 1; i >= 0; i--) { var f = new Date(TODAY.getFullYear(), TODAY.getMonth() - i, 1), rs = DATA.rowsAsc.filter(function (r) { return r.date.getFullYear() === f.getFullYear() && r.date.getMonth() === f.getMonth() && r.key <= tk; }); bks.push({ key: 'm-' + f.getFullYear() + '-' + f.getMonth(), d: f, rows: rs, agg: sumRows(rs) }); }
+      var M = MONTH_BUCKETS.length, bks = MONTH_BUCKETS.map(function (f) {
+        var rs = DATA.rowsAsc.filter(function (r) { return r.date.getFullYear() === f.getFullYear() && r.date.getMonth() === f.getMonth() && r.key <= tk; });
+        return { key: 'm-' + f.getFullYear() + '-' + f.getMonth(), d: f, rows: rs, agg: sumRows(rs) };
+      });
       var lvM = quantileLv(bks.map(function (b) { return b.agg.total; }));
       html += '<div class="hm-months-month" style="grid-template-columns:repeat(' + M + ',1fr)">' + bks.map(function (b) { return '<span class="hm-month-lbl">' + monthLabel(b.d.getMonth()) + '</span>'; }).join('') + '</div><div class="hm-grid-month" style="grid-template-columns:repeat(' + M + ',1fr)">' + bks.map(function (b) {
         var ti = lang === 'zh' ? b.d.getFullYear() + '年' + (b.d.getMonth() + 1) + '月' : MONTHS_EN[b.d.getMonth()] + ' ' + b.d.getFullYear();
@@ -602,17 +691,22 @@
         return '<button type="button" class="hm-cell hm-month-block' + (heat.selectedKey === b.key ? ' is-selected' : '') + '" data-level="' + lvM(b.agg.total) + '" data-hm="' + idx + '" aria-label="' + esc(ti) + '"></button>';
       }).join('') + '</div>';
     } else {
-      var dow = (TODAY.getDay() + 6) % 7, start = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() - dow - (weeks - 1) * 7), labels = [], lc = -4, lm = -1, cols = [];
+      var start = START_MONDAY, labels = [], lc = -3, lm = -1, cols = [];
       for (var w = 0; w < weeks; w++) {
         var days = [], fom = null;
-        for (var r = 0; r < 7; r++) { var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + r), k = dateKey(d), fut = k > tk, row = DATA.byDay.get(k); days.push({ d: d, k: k, fut: fut, row: row, total: !fut && row ? row.total : 0 }); if (!fut && d.getDate() === 1) fom = d.getMonth(); }
+        for (var r = 0; r < 7; r++) {
+          var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + r), k = dateKey(d);
+          var fut = k > tk, pre = d < START_DATE, row = (!fut && !pre) ? DATA.byDay.get(k) : null;
+          days.push({ d: d, k: k, fut: fut || pre, row: row, total: (!fut && !pre && row) ? row.total : 0 });
+          if (!fut && !pre && d.getDate() === 1) fom = d.getMonth();
+        }
         cols.push(days);
-        if (w === 0) { if (new Date(start.getFullYear(), start.getMonth(), start.getDate() + 14).getMonth() === start.getMonth()) { labels.push({ col: 1, m: start.getMonth() }); lc = 1; lm = start.getMonth(); } }
-        else if (fom !== null && fom !== lm && w + 1 - lc >= 3) { labels.push({ col: w + 1, m: fom }); lc = w + 1; lm = fom; }
+        if (w === 0) { labels.push({ col: 1, m: START_DATE.getMonth() }); lc = 1; lm = START_DATE.getMonth(); }
+        else if (fom !== null && fom !== lm && w + 1 - lc >= 2) { labels.push({ col: w + 1, m: fom }); lc = w + 1; lm = fom; }
       }
       html += '<div class="hm-months" style="grid-template-columns:repeat(' + weeks + ',minmax(0,1fr))">' + labels.map(function (l) { return '<span class="hm-month-lbl" style="grid-column:' + l.col + '">' + monthLabel(l.m) + '</span>'; }).join('') + '</div>';
       if (heat.mode === 'week') {
-        var wks = cols.map(function (ds) { var real = ds.filter(function (x) { return !x.fut && x.row; }).map(function (x) { return x.row; }), vis = ds.filter(function (x) { return !x.fut; }); return { key: 'w-' + ds[0].k, s: ds[0].d, e: (vis[vis.length - 1] || ds[0]).d, rows: real, agg: sumRows(real) }; });
+        var wks = cols.map(function (ds) { var real = ds.filter(function (x) { return !x.fut && x.row; }).map(function (x) { return x.row; }), vis = ds.filter(function (x) { return !x.fut; }); return { key: 'w-' + ds[0].k, s: (vis[0] || ds[0]).d, e: (vis[vis.length - 1] || ds[0]).d, rows: real, agg: sumRows(real) }; });
         var lvW = quantileLv(wks.map(function (b) { return b.agg.total; }));
         html += '<div class="hm-grid-week" style="grid-template-columns:repeat(' + weeks + ',minmax(0,1fr))">' + wks.map(function (b) {
           var ti = fmtShort(b.s) + ' – ' + fmtShort(b.e), idx = heat.items.push({ kind: 'week', key: b.key, title: ti, rows: b.rows, agg: b.agg, hasData: b.agg.total > 0 }) - 1;
@@ -655,7 +749,7 @@
     if (isDay && heat.barMode === 'hourly' && sel.row) {
       cls += ' is-hourly'; var pk = 0, pkH = -1, act = 0;
       sel.row.hours.forEach(function (h) { if (h.total > 0) { act++; if (h.total > pk) { pk = h.total; pkH = h.h; } } var hh = pad2(h.h), nh = h.h === 23 ? '24' : pad2(h.h + 1); bars.push({ label: hh, total: h.total, steps: h.steps, plat: h.plat, tipTitle: sel.row.key + ' ' + hh + ':00–' + nh + ':00' }); });
-      tEl.textContent = (sel.row.key === dateKey(TODAY) ? t('s2.todayTag') + ' (' + sel.row.key.slice(5) + ')' : sel.row.key.slice(5)) + ' · ' + t('s2.hourlyTitle');
+      tEl.textContent = (sel.row.key === SHOWCASE.endDate ? t('s2.todayTag') + ' (' + sel.row.key.slice(5) + ')' : sel.row.key.slice(5)) + ' · ' + t('s2.hourlyTitle');
       sEl.textContent = act > 0 ? t('s2.peak') + ' ' + pad2(pkH) + ':00–' + pad2(pkH + 1) + ':00 (' + fmtCompact(pk) + ') · ' + act + ' ' + t('s2.activeHours') : t('s.noData');
     } else if (sel && sel.rows && sel.rows.length) {
       if (sel.rows.length > 18) cls += ' is-dense';
@@ -816,8 +910,18 @@
     applyI18n(); setTheme(currentTheme(), false);
     renderKpis(false); renderOverviewMinis(); renderQuotas(false); renderDispatch(); renderHeatmapAndBars(false); renderDonuts(true); renderInstallCmd();
     bindSlides();
+    startKpiAutoCycle();
 
-    [['kpi-token', 'token'], ['kpi-cost', 'cost']].forEach(function (p) { var el = document.getElementById(p[0]); el.addEventListener('click', function () { kpi[p[1]] = kpi[p[1]] === 'all' ? 'today' : 'all'; renderKpis(false); }); });
+    [['kpi-token', 'token'], ['kpi-cost', 'cost']].forEach(function (p) {
+      var el = document.getElementById(p[0]);
+      el.addEventListener('pointerenter', function () { kpiHovered = true; });
+      el.addEventListener('pointerleave', function () { kpiHovered = false; });
+      el.addEventListener('click', function () {
+        kpiPauseUntil = Date.now() + 12000;
+        kpi[p[1]] = kpi[p[1]] === 'all' ? 'today' : 'all';
+        renderKpis(false, { tokChanged: p[1] === 'token', costChanged: p[1] === 'cost' });
+      });
+    });
     document.getElementById('scenario-switcher').addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-scenario]'); if (!b) return;
       activeScenario = b.getAttribute('data-scenario');

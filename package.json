@@ -12,6 +12,7 @@
   "homepage": "https://ghostllc.github.io/token-maxxing/",
   "scripts": {
     "build:ui": "node ui/build.mjs",
+    "export:showcase": "node scripts/export-showcase-data.mjs",
     "start": "node server/index.mjs"
   },
   "engines": {

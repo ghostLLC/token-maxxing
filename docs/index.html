@@ -101,7 +101,7 @@
               <span data-i18n="hero.ctaDispatch">Try quota-aware routing</span>
             </a>
           </div>
-          <p class="hero-meta" data-i18n="hero.meta">MIT · Node 20+ · Local-first, zero telemetry · Preview demo with synthetic data</p>
+          <p class="hero-meta" data-i18n="hero.meta">MIT · Node 20+ · Local-first, zero telemetry</p>
         </div>
 
         <div class="stage-frame anim-item" style="--d:120ms" aria-label="Interactive dashboard overview">
@@ -109,10 +109,10 @@
             <span class="stage-fig">
               <span>FIG. 01</span>
               <span class="stage-fig-sep" aria-hidden="true">/</span>
-              <span data-i18n="stage.hint">Observe quotas → Dispatch → Guard burn</span>
+              <span data-i18n="stage.hint">Author’s Track Record</span>
             </span>
             <div class="stage-tips">
-              <span data-i18n="stage.tipKpi">Click a KPI card to flip</span>
+              <span data-i18n="stage.tipKpi">Auto-cycles All / 1D · Click to flip</span>
               <span data-i18n="stage.tipJump">Click any panel to explore</span>
             </div>
           </div>
@@ -123,7 +123,7 @@
                 <div>
                   <div class="kpi-head">
                     <span id="kpi-token-label" class="kpi-label">All-time tokens</span>
-                    <span class="kpi-chip">ALL / 1D</span>
+                    <span id="kpi-token-chip" class="kpi-chip" aria-hidden="true"><i data-kseg="all" class="is-on">ALL</i><i data-kseg="today">1D</i></span>
                   </div>
                   <div id="kpi-token-flap" class="flap-board" aria-live="polite">—</div>
                   <div id="kpi-token-sub" class="kpi-sub"></div>
@@ -135,7 +135,7 @@
                 <div>
                   <div class="kpi-head">
                     <span id="kpi-cost-label" class="kpi-label">All-time cost</span>
-                    <span class="kpi-chip">ALL / 1D</span>
+                    <span id="kpi-cost-chip" class="kpi-chip" aria-hidden="true"><i data-kseg="all" class="is-on">ALL</i><i data-kseg="today">1D</i></span>
                   </div>
                   <div id="kpi-cost-val" class="kpi-val">—</div>
                   <div id="kpi-cost-meta" class="kpi-meta"></div>
@@ -145,28 +145,29 @@
 
               <button type="button" class="card ov-mini-heat" data-slide-jump="3" aria-label="Explore heatmap">
                 <div class="ov-mini-head">
-                  <span class="mono-lbl" data-i18n="ov.heat">ACTIVITY · 26 WEEKS</span>
+                  <span class="mono-lbl" data-i18n="ov.heat">ACTIVITY · AUG 10 – DEC 24</span>
                   <span class="ov-jump" data-i18n="ov.open">Explore ›</span>
                 </div>
+                <div id="ov-heat-months" class="ov-heat-months" aria-hidden="true"></div>
                 <div id="ov-heat-grid" class="ov-heat-grid" aria-hidden="true"></div>
               </button>
             </div>
 
             <div class="ov-row-bottom">
-              <button type="button" class="card ov-panel" data-slide-jump="1" aria-label="Explore live quotas">
-                <div class="ov-mini-head">
-                  <span class="mono-lbl" data-i18n="ov.quotas">5H LIVE QUOTAS</span>
-                  <span class="ov-jump" data-i18n="ov.open">Explore ›</span>
-                </div>
-                <div id="ov-quota-strip" class="ov-quota-strip"></div>
-              </button>
-
               <button type="button" class="card ov-panel" data-slide-jump="4" aria-label="Explore vendor distribution">
                 <div class="ov-mini-head">
                   <span class="mono-lbl" data-i18n="ov.vendors">VENDOR SHARE · TOKEN &amp; COST</span>
                   <span class="ov-jump" data-i18n="ov.open">Explore ›</span>
                 </div>
                 <div id="ov-vendor-strip" class="ov-vendor-strip"></div>
+              </button>
+
+              <button type="button" class="card ov-panel" data-slide-jump="1" aria-label="Explore live quotas">
+                <div class="ov-mini-head">
+                  <span class="mono-lbl" data-i18n="ov.quotas">5H LIVE QUOTAS</span>
+                  <span class="ov-jump" data-i18n="ov.open">Explore ›</span>
+                </div>
+                <div id="ov-quota-strip" class="ov-quota-strip"></div>
               </button>
             </div>
           </div>
@@ -457,13 +458,14 @@
               <a href="https://github.com/ghostLLC/token-maxxing/issues" target="_blank" rel="noopener noreferrer" data-i18n="foot.issues">Issues</a>
             </div>
           </div>
-          <p class="foot-disclaimer" data-i18n="foot.disclaimer">Not affiliated with Google, OpenAI, Anthropic, Moonshot AI or DeepSeek. Demo figures and dispatch commands are synthetic.</p>
+          <p class="foot-disclaimer" data-i18n="foot.disclaimer">Not affiliated with Google, OpenAI, Anthropic, Moonshot AI or DeepSeek.</p>
         </footer>
       </div>
     </section>
   </main>
 
   <div id="stage-tooltip" class="stage-tooltip" role="tooltip" aria-hidden="true"></div>
+  <script src="./showcase-data.js"></script>
   <script src="./main.js"></script>
 </body>
 </html>
