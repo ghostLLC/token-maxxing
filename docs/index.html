@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Token Maxxing — Live AI CLI quotas, tokens &amp; cost in one local dashboard</title>
-  <meta name="description" content="Open-source Antigravity MCP App that tracks live 0-token AI CLI quotas, contribution heatmaps, split-flap KPI counters, and vendor-clustered token and cost breakdowns locally.">
+  <meta name="description" content="Open-source Antigravity MCP App that tracks live 0-token AI CLI quotas, 3-mode heatmaps, split-flap KPI counters, and vendor-clustered token and cost breakdowns locally.">
   <meta property="og:title" content="Token Maxxing">
   <meta property="og:description" content="Live 5-hour, weekly and monthly quotas for Antigravity, Codex, Claude Code and Kimi in one local dashboard.">
   <meta property="og:type" content="website">
@@ -33,18 +33,20 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <!-- 1. Minimal sticky nav (56px) -->
+  <!-- Fixed minimal nav (56px) -->
   <header class="nav" role="banner">
     <div class="wrap nav-inner">
-      <a href="#top" class="brand" aria-label="Token Maxxing">
+      <a href="#top" class="brand" data-slide-jump="0" aria-label="Token Maxxing">
         <img src="./assets/logo.svg" alt="" width="22" height="22">
         <span>Token Maxxing</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#features" data-i18n="nav.features">Features</a>
-        <a href="#platforms" data-i18n="nav.platforms">Platforms</a>
-        <a href="#install" data-i18n="nav.install">Install</a>
+        <a href="#quotas" data-slide-jump="1" data-i18n="nav.quotas">Quotas</a>
+        <a href="#heatmap" data-slide-jump="2" data-i18n="nav.heatmap">Heatmap</a>
+        <a href="#distribution" data-slide-jump="3" data-i18n="nav.dist">Distribution</a>
+        <a href="#platforms" data-slide-jump="4" data-i18n="nav.platforms">Platforms</a>
+        <a href="#install" data-slide-jump="5" data-i18n="nav.install">Install</a>
       </nav>
 
       <div class="nav-actions">
@@ -73,16 +75,26 @@
     </div>
   </header>
 
-  <main id="top">
-    <!-- 2. Hero + FIG. 01 Interactive Live Stage -->
-    <section class="hero-surface hero">
-      <div class="wrap">
-        <div class="hero-copy">
+  <!-- Right-edge slide progress rail (desktop) -->
+  <aside class="slide-rail" aria-label="Slide navigation">
+    <button type="button" class="rail-tick is-active" data-slide-jump="0" aria-current="true"><span class="rail-tip" data-i18n="rail.0">Overview</span></button>
+    <button type="button" class="rail-tick" data-slide-jump="1"><span class="rail-tip" data-i18n="rail.1">Quotas</span></button>
+    <button type="button" class="rail-tick" data-slide-jump="2"><span class="rail-tip" data-i18n="rail.2">Heatmap</span></button>
+    <button type="button" class="rail-tick" data-slide-jump="3"><span class="rail-tip" data-i18n="rail.3">Distribution</span></button>
+    <button type="button" class="rail-tick" data-slide-jump="4"><span class="rail-tip" data-i18n="rail.4">Platforms</span></button>
+    <button type="button" class="rail-tick" data-slide-jump="5"><span class="rail-tip" data-i18n="rail.5">Install</span></button>
+  </aside>
+
+  <main id="deck" class="deck">
+    <!-- SLIDE 0: Hero & Compact Interactive Overview -->
+    <section id="top" class="slide slide-hero hero-surface is-entered" data-slide="0">
+      <div class="wrap slide-inner hero-inner">
+        <div class="hero-copy anim-stagger">
           <div class="eyebrow" data-i18n="hero.eyebrow">Antigravity MCP App · Open source</div>
-          <h1 class="hero-title" data-i18n-html="hero.title">Every AI CLI quota,<br>token and dollar.<br><span class="hl">One local glance.</span></h1>
-          <p class="hero-pitch" data-i18n="hero.pitch">Live 5-hour, weekly and monthly quotas for Antigravity, Codex, Claude Code and Kimi, read with zero-token probes. Your logs never leave the machine.</p>
+          <h1 class="hero-title" data-i18n-html="hero.title">Every AI CLI quota, token and dollar.<br><span class="hl">One local glance.</span></h1>
+          <p class="hero-pitch" data-i18n="hero.pitch">Live 5-hour, weekly and monthly quotas for Antigravity, Codex, Claude Code and Kimi, read with zero-token probes — your logs never leave the machine.</p>
           <div class="hero-ctas">
-            <a href="#install" class="btn btn-primary">
+            <a href="#install" data-slide-jump="5" class="btn btn-primary">
               <span data-i18n="hero.ctaInstall">Install in 30 seconds</span>
             </a>
             <a href="https://github.com/ghostLLC/token-maxxing" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
@@ -92,27 +104,25 @@
               <span data-i18n="hero.ctaGithub">View on GitHub</span>
             </a>
           </div>
-          <p class="hero-meta" data-i18n="hero.meta">MIT · Node 20+ · No account, no telemetry</p>
+          <p class="hero-meta" data-i18n="hero.meta">MIT · Node 20+ · No account, no telemetry · Synthetic demo data</p>
         </div>
 
-        <!-- FIG. 01 Interactive Live Preview Stage (100% synthetic demo data) -->
-        <div class="stage-frame" aria-label="Interactive dashboard preview">
+        <!-- Compact Interactive Overview (pure DOM/SVG) -->
+        <div class="stage-frame anim-item" style="--d:120ms" aria-label="Interactive dashboard overview">
           <div class="stage-bar">
             <span class="stage-fig">
               <span>FIG. 01</span>
               <span class="stage-fig-sep" aria-hidden="true">/</span>
-              <span data-i18n="stage.hint">Live demo with sample data — try it</span>
+              <span data-i18n="stage.hint">Live overview · sample data</span>
             </span>
             <div class="stage-tips">
-              <span data-i18n="stage.tipKpi">Click a number card</span>
-              <span data-i18n="stage.tipHeat">Click blank heatmap space</span>
-              <span data-i18n="stage.tipDonut">Hover a vendor</span>
+              <span data-i18n="stage.tipKpi">Click a KPI card to flip</span>
+              <span data-i18n="stage.tipJump">Click any panel to explore</span>
             </div>
           </div>
 
-          <div class="stage-body">
-            <!-- Row 1: Split-Flap KPIs + 3-Mode Heatmap -->
-            <div class="kpi-grid">
+          <div class="overview-body">
+            <div class="ov-row-top">
               <article id="kpi-token" class="card kpi-card" role="button" tabindex="0" aria-pressed="false">
                 <div>
                   <div class="kpi-head">
@@ -137,111 +147,174 @@
                 <div id="kpi-cost-spark" class="cost-spark" aria-hidden="true"></div>
               </article>
 
-              <article id="heatmap-card" class="card heatmap-card" tabindex="0" data-mode="day" data-i18n-attr="aria-label:s.heatAria">
-                <div class="hm-top">
-                  <span class="hm-title">TOKEN HEATMAP</span>
-                  <div id="hm-mode" class="hm-mode" role="group" aria-label="Heatmap zoom">
-                    <button type="button" class="is-active" data-mode="day" aria-pressed="true" data-i18n="s.heatDay">Day</button>
-                    <button type="button" data-mode="week" aria-pressed="false" data-i18n="s.heatWeek">Week</button>
-                    <button type="button" data-mode="month" aria-pressed="false" data-i18n="s.heatMonth">Month</button>
-                  </div>
+              <button type="button" class="card ov-mini-heat" data-slide-jump="2" aria-label="Explore heatmap">
+                <div class="ov-mini-head">
+                  <span class="mono-lbl" data-i18n="ov.heat">ACTIVITY · 26 WEEKS</span>
+                  <span class="ov-jump" data-i18n="ov.open">Explore ›</span>
                 </div>
-                <div id="hm-host" class="hm-host"></div>
-              </article>
+                <div id="ov-heat-grid" class="ov-heat-grid" aria-hidden="true"></div>
+              </button>
             </div>
 
-            <!-- Row 2: 4 Liquid-Bucket Quota Cards -->
-            <div id="quota-grid" class="quota-grid"></div>
+            <div class="ov-row-bottom">
+              <button type="button" class="card ov-panel" data-slide-jump="1" aria-label="Explore live quotas">
+                <div class="ov-mini-head">
+                  <span class="mono-lbl" data-i18n="ov.quotas">5H LIVE QUOTAS</span>
+                  <span class="ov-jump" data-i18n="ov.open">Explore ›</span>
+                </div>
+                <div id="ov-quota-strip" class="ov-quota-strip"></div>
+              </button>
 
-            <!-- Row 3: Vendor-Clustered Token & Cost Donuts -->
-            <div id="dist-pair" class="dist-pair"></div>
+              <button type="button" class="card ov-panel" data-slide-jump="3" aria-label="Explore vendor distribution">
+                <div class="ov-mini-head">
+                  <span class="mono-lbl" data-i18n="ov.vendors">VENDOR SHARE · TOKEN &amp; COST</span>
+                  <span class="ov-jump" data-i18n="ov.open">Explore ›</span>
+                </div>
+                <div id="ov-vendor-strip" class="ov-vendor-strip"></div>
+              </button>
+            </div>
           </div>
         </div>
+
+        <button type="button" class="scroll-cue" data-slide-jump="1" aria-label="Scroll to next slide">
+          <span data-i18n="hero.scroll">Scroll to explore</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
       </div>
     </section>
 
-    <!-- 3. Focused 2×2 Feature Showcase with real plugin screenshots -->
-    <section id="features" class="section">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="kicker" data-i18n="feat.kicker">What you get</span>
-          <h2 class="sec-title" data-i18n="feat.title">Four views. Everything that matters.</h2>
+    <!-- SLIDE 1: HUGE Live Liquid-Bucket Quotas -->
+    <section id="quotas" class="slide" data-slide="1">
+      <div class="wrap slide-inner">
+        <div class="slide-head anim-item" style="--d:0ms">
+          <div>
+            <span class="kicker" data-i18n="s1.kicker">01 · Live quotas</span>
+            <h2 class="sec-title" data-i18n="s1.title">CLI names fill like liquid buckets.</h2>
+            <p class="sec-sub" data-i18n="s1.sub">Each brand wordmark fills bottom-up with its remaining 5-hour quota, paired with weekly or monthly windows and live reset countdowns.</p>
+          </div>
+          <div id="scenario-switcher" class="seg-group" role="group" data-i18n-attr="aria-label:s1.scenarioAria">
+            <button type="button" class="seg-btn" data-scenario="fresh" aria-pressed="false" data-i18n="s1.fresh">Fresh cycle</button>
+            <button type="button" class="seg-btn is-active" data-scenario="mid" aria-pressed="true" data-i18n="s1.mid">Mid-session</button>
+            <button type="button" class="seg-btn" data-scenario="heavy" aria-pressed="false" data-i18n="s1.heavy">Heavy sprint</button>
+          </div>
         </div>
 
-        <div class="feat-grid">
-          <article class="feat-card feat-card-wide reveal">
-            <div class="feat-copy">
-              <span class="feat-fig">01 · Quotas</span>
-              <h3 data-i18n="feat.q.title">Live quotas, liquid-filled</h3>
-              <p data-i18n="feat.q.body">Each CLI name fills like a bucket with its remaining 5-hour quota. Weekly and monthly windows sit underneath with exact reset countdowns.</p>
+        <div id="quota-grid" class="quota-grid-lg anim-item" style="--d:90ms"></div>
+
+        <p class="slide-note anim-item" style="--d:160ms" data-i18n="s1.note">Zero-token probes read existing local CLI auth. Click any card to replay its liquid fill, or switch scenarios above.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: HUGE 3-Mode Heatmap + Synced 24h / Multi-Day Stacked Bar Chart -->
+    <section id="heatmap" class="slide" data-slide="2">
+      <div class="wrap slide-inner">
+        <div class="slide-head anim-item" style="--d:0ms">
+          <div>
+            <span class="kicker" data-i18n="s2.kicker">02 · Activity</span>
+            <h2 class="sec-title" data-i18n="s2.title">Three zoom levels. Down to the hour.</h2>
+            <p class="sec-sub" data-i18n="s2.sub">Click blank space to cycle Day, Week and Month. Click any active cell to inspect its stacked bar breakdown below.</p>
+          </div>
+          <div id="hm-mode" class="seg-group" role="group" data-i18n-attr="aria-label:s2.modeAria">
+            <button type="button" class="seg-btn is-active" data-mode="day" aria-pressed="true" data-i18n="s.heatDay">Day</button>
+            <button type="button" class="seg-btn" data-mode="week" aria-pressed="false" data-i18n="s.heatWeek">Week</button>
+            <button type="button" class="seg-btn" data-mode="month" aria-pressed="false" data-i18n="s.heatMonth">Month</button>
+          </div>
+        </div>
+
+        <div class="heat-stage anim-item" style="--d:90ms">
+          <article id="heatmap-card" class="card heatmap-card-lg" tabindex="0" data-mode="day" data-i18n-attr="aria-label:s.heatAria">
+            <div class="hm-top">
+              <span class="mono-lbl" id="hm-range-label">TOKEN HEATMAP · 35 WEEKS</span>
+              <span class="hm-scale" aria-hidden="true">
+                <span data-i18n="s2.less">Less</span>
+                <i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i>
+                <span data-i18n="s2.more">More</span>
+              </span>
             </div>
-            <div class="feat-media">
-              <div class="shot-frame">
-                <img class="shot-light" src="./assets/quotas-light.png" data-i18n-attr="alt:feat.shotAlt.quota" alt="Token Maxxing quota cards with liquid-filled CLI names" width="2256" height="354" loading="lazy">
-                <img class="shot-dark" src="./assets/quotas-dark.png" data-i18n-attr="alt:feat.shotAlt.quota" alt="Token Maxxing quota cards with liquid-filled CLI names" width="2256" height="354" loading="lazy">
-              </div>
-            </div>
+            <div id="hm-host" class="hm-host"></div>
           </article>
 
-          <article class="feat-card feat-card-wide reveal">
-            <div class="feat-copy">
-              <span class="feat-fig">02 · Distribution</span>
-              <h3 data-i18n="feat.d.title">Token &amp; cost, grouped by vendor</h3>
-              <p data-i18n="feat.d.body">Kimi, GPT, Gemini, Claude and DeepSeek each get their own color family. Hover one to grey out the rest and drill into its models in place.</p>
-            </div>
-            <div class="feat-media">
-              <div class="shot-frame">
-                <img class="shot-light" src="./assets/vendor-donut-hover-light.png" data-i18n-attr="alt:feat.shotAlt.donut" alt="Token Maxxing vendor donut with Claude highlighted and its models listed" width="2256" height="434" loading="lazy">
-                <img class="shot-dark" src="./assets/vendor-donut-hover-dark.png" data-i18n-attr="alt:feat.shotAlt.donut" alt="Token Maxxing vendor donut with Claude highlighted and its models listed" width="2256" height="434" loading="lazy">
+          <article class="card bar-card-lg">
+            <div class="bar-head">
+              <div class="bar-head-left">
+                <span id="bar-title" class="bar-title">—</span>
+                <span id="bar-sub" class="bar-sub"></span>
+              </div>
+              <div class="bar-head-right">
+                <div class="plat-legend" aria-hidden="true">
+                  <span><i style="background:var(--p-agy)"></i>Antigravity</span>
+                  <span><i style="background:var(--p-codex)"></i>Codex</span>
+                  <span><i style="background:var(--p-claude)"></i>Claude</span>
+                  <span><i style="background:var(--p-kimi)"></i>Kimi</span>
+                </div>
+                <div id="bar-mode-toggle" class="seg-group seg-xs" role="group" hidden>
+                  <button type="button" class="seg-btn is-active" data-bar-mode="hourly" aria-pressed="true" data-i18n="s2.hourly">Hourly</button>
+                  <button type="button" class="seg-btn" data-bar-mode="daily" aria-pressed="false" data-i18n="s2.daily">Daily</button>
+                </div>
               </div>
             </div>
-          </article>
-
-          <article class="feat-card reveal">
-            <div class="feat-copy">
-              <span class="feat-fig">03 · Activity</span>
-              <h3 data-i18n="feat.h.title">A heatmap with three zoom levels</h3>
-              <p data-i18n="feat.h.body">Click empty space to move from days to weeks to months. Hover any cell for a per-platform breakdown; click it to focus the whole dashboard on that range.</p>
-            </div>
-            <div class="feat-media">
-              <div class="shot-frame shot-frame-aspect">
-                <img class="shot-light" src="./assets/heatmap-modes.png" data-i18n-attr="alt:feat.shotAlt.heat" alt="Token Maxxing heatmap in day, week and month modes" width="2400" height="1764" loading="lazy">
-                <img class="shot-dark" src="./assets/heatmap-modes-dark.png" data-i18n-attr="alt:feat.shotAlt.heat" alt="Token Maxxing heatmap in day, week and month modes" width="2400" height="1764" loading="lazy">
-              </div>
-            </div>
-          </article>
-
-          <article class="feat-card reveal">
-            <div class="feat-copy">
-              <span class="feat-fig">04 · Local-first</span>
-              <h3 data-i18n="feat.p.title">Local-first. Zero tokens spent.</h3>
-              <p data-i18n="feat.p.body">Quotas come from the same read-only endpoints your CLIs already call. Usage is parsed from session logs on disk. Nothing is uploaded, nothing is billed.</p>
-              <ul class="privacy-list">
-                <li data-i18n="feat.p.l1">Credentials are read in place and never copied or sent elsewhere</li>
-                <li data-i18n="feat.p.l2">Usage comes from local CLI session logs</li>
-                <li data-i18n="feat.p.l3">Cost is an API-equivalent estimate from public prices</li>
-              </ul>
-            </div>
-            <div class="feat-media">
-              <div class="shot-frame shot-frame-aspect">
-                <img class="shot-light" src="./assets/dashboard-light.png" alt="Full Token Maxxing dashboard in light mode" width="2560" height="1800" loading="lazy">
-                <img class="shot-dark" src="./assets/dashboard-dark.png" alt="Full Token Maxxing dashboard in dark mode" width="2560" height="1800" loading="lazy">
-              </div>
-            </div>
+            <div id="bar-host" class="bar-host"></div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. Supported CLIs Matrix -->
-    <section id="platforms" class="section">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="kicker" data-i18n="plat.kicker">Supported CLIs</span>
-          <h2 class="sec-title" data-i18n="plat.title">Four CLIs, one panel.</h2>
+    <!-- SLIDE 3: HUGE Vendor-Clustered Token & API-Equivalent Cost Donuts -->
+    <section id="distribution" class="slide" data-slide="3">
+      <div class="wrap slide-inner">
+        <div class="slide-head anim-item" style="--d:0ms">
+          <div>
+            <span class="kicker" data-i18n="s3.kicker">03 · Distribution</span>
+            <h2 class="sec-title" data-i18n="s3.title">Tokens &amp; cost, clustered by vendor.</h2>
+            <p class="sec-sub" data-i18n="s3.sub">Hover any arc, row or vendor pill to isolate it across both rings and drill into individual models in place. Centers stay strictly numeric.</p>
+          </div>
+          <div id="vendor-pills" class="seg-group vendor-pills" role="group" data-i18n-attr="aria-label:s3.vendorAria">
+            <button type="button" class="seg-btn is-active" data-vpill="all" aria-pressed="true" data-i18n="s3.all">All</button>
+            <button type="button" class="seg-btn" data-vpill="claude" aria-pressed="false">Claude</button>
+            <button type="button" class="seg-btn" data-vpill="gpt" aria-pressed="false">GPT</button>
+            <button type="button" class="seg-btn" data-vpill="gemini" aria-pressed="false">Gemini</button>
+            <button type="button" class="seg-btn" data-vpill="kimi" aria-pressed="false">Kimi</button>
+            <button type="button" class="seg-btn" data-vpill="deepseek" aria-pressed="false">DeepSeek</button>
+          </div>
         </div>
 
-        <div class="table-frame reveal">
+        <div id="dist-pair" class="dist-pair-lg anim-item" style="--d:90ms"></div>
+
+        <p class="slide-note anim-item" style="--d:160ms" data-i18n="s3.note">Cost figures are API-equivalent estimates computed from public per-model pricing across all tracked local logs.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Local-First Zero-Token Pillars + Supported CLIs Matrix -->
+    <section id="platforms" class="slide" data-slide="4">
+      <div class="wrap slide-inner">
+        <div class="slide-head anim-item" style="--d:0ms">
+          <div>
+            <span class="kicker" data-i18n="s4.kicker">04 · Privacy &amp; platforms</span>
+            <h2 class="sec-title" data-i18n="s4.title">Four CLIs. Nothing leaves your machine.</h2>
+          </div>
+        </div>
+
+        <div class="pillar-grid anim-item" style="--d:70ms">
+          <article class="card pillar-card">
+            <span class="pillar-num">01</span>
+            <h3 data-i18n="s4.p1.t">0-Token Probes</h3>
+            <p data-i18n="s4.p1.b">Quotas come from the same read-only usage endpoints your CLIs already call. Zero inference requests, zero billing impact.</p>
+          </article>
+          <article class="card pillar-card">
+            <span class="pillar-num">02</span>
+            <h3 data-i18n="s4.p2.t">Local Session Logs</h3>
+            <p data-i18n="s4.p2.b">History is parsed directly from disk in read-only mode. Credentials stay in place and are never copied or transmitted.</p>
+          </article>
+          <article class="card pillar-card">
+            <span class="pillar-num">03</span>
+            <h3 data-i18n="s4.p3.t">Zero Cloud / Telemetry</h3>
+            <p data-i18n="s4.p3.b">Runs strictly over local MCP stdio. No accounts, no analytics, no prompts or session titles ever leave localhost.</p>
+          </article>
+        </div>
+
+        <div class="table-frame anim-item" style="--d:140ms">
           <table class="cli-table">
             <thead>
               <tr>
@@ -279,73 +352,73 @@
             </tbody>
           </table>
         </div>
-        <p class="cli-note reveal" data-i18n="plat.note">DeepSeek and other models used through these CLIs show up in the vendor donuts automatically.</p>
+        <p class="slide-note anim-item" style="--d:190ms" data-i18n="plat.note">DeepSeek and other models invoked through these CLIs appear in the vendor donuts automatically.</p>
       </div>
     </section>
 
-    <!-- 5. 30-second Quick Install -->
-    <section id="install" class="section">
-      <div class="wrap">
-        <div class="install-grid reveal">
-          <div>
-            <span class="kicker" data-i18n="inst.kicker">Quick install</span>
-            <h2 class="sec-title" data-i18n="inst.title">Up and running in 30 seconds.</h2>
-            <p class="install-body" style="margin-top: 12px;" data-i18n="inst.body">Clone into your Antigravity plugins folder, install, build. Then enable Token Maxxing in Settings → Plugins and ask for your dashboard.</p>
-            <ol class="steps">
-              <li><span class="step-num">01</span><span data-i18n="inst.s1">Clone &amp; build</span></li>
-              <li><span class="step-num">02</span><span data-i18n="inst.s2">Enable the plugin in Antigravity</span></li>
-              <li><span class="step-num">03</span><span data-i18n="inst.s3">Ask: “Open Token Maxxing”</span></li>
-            </ol>
-            <p class="install-req" data-i18n="inst.req">Requires Node.js 20+ and at least one supported CLI signed in.</p>
-          </div>
-
-          <div class="terminal">
-            <div class="term-head">
-              <div class="os-tabs" role="tablist" aria-label="Operating system">
-                <button type="button" role="tab" class="os-tab is-active" data-os-tab="unix" aria-selected="true" tabindex="0">macOS / Linux</button>
-                <button type="button" role="tab" class="os-tab" data-os-tab="win" aria-selected="false" tabindex="-1">Windows</button>
-              </div>
-              <button type="button" class="copy-btn" data-copy-target="cmd-unix" id="copy-install-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                </svg>
-                <span data-copy-label data-i18n="inst.copy">Copy</span>
-              </button>
+    <!-- SLIDE 5: 30-Second Quick Install + Minimal Footer -->
+    <section id="install" class="slide slide-install" data-slide="5">
+      <div class="wrap slide-inner install-shell">
+        <div class="install-center anim-item" style="--d:0ms">
+          <div class="install-grid">
+            <div>
+              <span class="kicker" data-i18n="inst.kicker">05 · Quick install</span>
+              <h2 class="sec-title" data-i18n="inst.title">Up and running in 30 seconds.</h2>
+              <p class="install-body" data-i18n="inst.body">Clone into your Antigravity plugins folder, install, build. Then enable Token Maxxing in Settings → Plugins and ask for your dashboard.</p>
+              <ol class="steps">
+                <li><span class="step-num">01</span><span data-i18n="inst.s1">Clone &amp; build</span></li>
+                <li><span class="step-num">02</span><span data-i18n="inst.s2">Enable the plugin in Antigravity</span></li>
+                <li><span class="step-num">03</span><span data-i18n="inst.s3">Ask: “Open Token Maxxing”</span></li>
+              </ol>
+              <p class="install-req" data-i18n="inst.req">Requires Node.js 20+ (22+ recommended) and at least one supported CLI signed in.</p>
             </div>
-            <div class="term-body">
-              <pre id="cmd-unix" data-os-panel="unix"><span class="term-line"><span class="prompt">$ </span><span class="cmd">git clone</span> https://github.com/ghostLLC/token-maxxing.git ~/.gemini/config/plugins/token-dashboard</span>
+
+            <div class="terminal">
+              <div class="term-head">
+                <div class="os-tabs" role="tablist" aria-label="Operating system">
+                  <button type="button" role="tab" class="os-tab is-active" data-os-tab="unix" aria-selected="true" tabindex="0">macOS / Linux</button>
+                  <button type="button" role="tab" class="os-tab" data-os-tab="win" aria-selected="false" tabindex="-1">Windows</button>
+                </div>
+                <button type="button" class="copy-btn" data-copy-target="cmd-unix" id="copy-install-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span data-copy-label data-i18n="inst.copy">Copy</span>
+                </button>
+              </div>
+              <div class="term-body">
+                <pre id="cmd-unix" data-os-panel="unix"><span class="term-line"><span class="prompt">$ </span><span class="cmd">git clone</span> https://github.com/ghostLLC/token-maxxing.git ~/.gemini/config/plugins/token-dashboard</span>
 <span class="term-line"><span class="prompt">$ </span><span class="cmd">cd</span> ~/.gemini/config/plugins/token-dashboard</span>
 <span class="term-line"><span class="prompt">$ </span><span class="cmd">npm ci</span> &amp;&amp; <span class="cmd">npm run build:ui</span></span></pre>
-              <pre id="cmd-win" data-os-panel="win" hidden><span class="term-line"><span class="prompt">&gt; </span><span class="cmd">git clone</span> https://github.com/ghostLLC/token-maxxing.git "$env:USERPROFILE\.gemini\config\plugins\token-dashboard"</span>
+                <pre id="cmd-win" data-os-panel="win" hidden><span class="term-line"><span class="prompt">&gt; </span><span class="cmd">git clone</span> https://github.com/ghostLLC/token-maxxing.git "$env:USERPROFILE\.gemini\config\plugins\token-dashboard"</span>
 <span class="term-line"><span class="prompt">&gt; </span><span class="cmd">cd</span> "$env:USERPROFILE\.gemini\config\plugins\token-dashboard"</span>
 <span class="term-line"><span class="prompt">&gt; </span><span class="cmd">npm ci</span>; <span class="cmd">npm run build:ui</span></span></pre>
+              </div>
             </div>
           </div>
         </div>
+
+        <footer class="footer anim-item" style="--d:100ms">
+          <div class="footer-inner">
+            <span class="foot-brand">
+              <img src="./assets/logo.svg" alt="" width="18" height="18">
+              <span>Token Maxxing</span>
+              <span class="foot-tag" data-i18n="foot.tag">Local-first AI CLI usage dashboard.</span>
+            </span>
+            <div class="foot-links">
+              <a href="https://github.com/ghostLLC/token-maxxing/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="foot.license">MIT License</a>
+              <a href="https://github.com/ghostLLC/token-maxxing" target="_blank" rel="noopener noreferrer" data-i18n="foot.source">Source</a>
+              <a href="https://github.com/ghostLLC/token-maxxing/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="foot.security">Security</a>
+              <a href="https://github.com/ghostLLC/token-maxxing/issues" target="_blank" rel="noopener noreferrer" data-i18n="foot.issues">Issues</a>
+              <a href="https://github.com/ghostLLC/token-maxxing/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer">简体中文 README</a>
+            </div>
+          </div>
+          <p class="foot-disclaimer" data-i18n="foot.disclaimer">Not affiliated with Google, OpenAI, Anthropic, Moonshot AI or DeepSeek. Demo figures on this page are synthetic.</p>
+        </footer>
       </div>
     </section>
   </main>
-
-  <!-- 6. Minimal footer -->
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-inner">
-        <span class="foot-brand">
-          <img src="./assets/logo.svg" alt="" width="18" height="18">
-          <span>Token Maxxing</span>
-          <span class="foot-tag" data-i18n="foot.tag">Local-first AI CLI usage dashboard.</span>
-        </span>
-        <div class="foot-links">
-          <a href="https://github.com/ghostLLC/token-maxxing/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="foot.license">MIT License</a>
-          <a href="https://github.com/ghostLLC/token-maxxing" target="_blank" rel="noopener noreferrer" data-i18n="foot.source">Source</a>
-          <a href="https://github.com/ghostLLC/token-maxxing/issues" target="_blank" rel="noopener noreferrer" data-i18n="foot.issues">Issues</a>
-          <a href="https://github.com/ghostLLC/token-maxxing/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer">简体中文 README</a>
-        </div>
-      </div>
-      <p class="foot-disclaimer" data-i18n="foot.disclaimer">Not affiliated with Google, OpenAI, Anthropic, Moonshot AI or DeepSeek. Demo figures on this page are synthetic.</p>
-    </div>
-  </footer>
 
   <div id="stage-tooltip" class="stage-tooltip" role="tooltip" aria-hidden="true"></div>
   <script src="./main.js"></script>
