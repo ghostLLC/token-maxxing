@@ -4,24 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Token Maxxing — Live AI CLI quotas, tokens &amp; cost in one local dashboard</title>
-  <meta name="description" content="Open-source Antigravity MCP App that tracks live 0-token AI CLI quotas, 3-mode heatmaps, split-flap KPI counters, and vendor-clustered token and cost breakdowns locally.">
-  <meta property="og:title" content="Token Maxxing">
-  <meta property="og:description" content="Live 5-hour, weekly and monthly quotas for Antigravity, Codex, Claude Code and Kimi in one local dashboard.">
+  <title>Token Maxxing — Quota-aware AI CLI observability &amp; dispatch</title>
+  <meta name="description" content="Local-first AI CLI quota, token and API-equivalent cost dashboard for Antigravity, paired with the optional External CLI Dispatch skill.">
+  <meta property="og:title" content="Token Maxxing — Quota-aware AI CLI observability &amp; dispatch">
+  <meta property="og:description" content="Local-first AI CLI quota, token and API-equivalent cost dashboard for Antigravity, paired with the optional External CLI Dispatch skill.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
   <script>
     (function () {
       var r = document.documentElement;
       try {
-        var storedTheme = localStorage.getItem('tm-theme');
-        var dark = storedTheme ? storedTheme === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var st = localStorage.getItem('tm-theme');
+        var dark = st ? st === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         r.setAttribute('data-theme', dark ? 'dark' : 'light');
-        var storedLang = localStorage.getItem('tm-lang');
-        if (storedLang === 'zh' || storedLang === 'en') {
-          r.setAttribute('data-lang', storedLang);
-          r.setAttribute('lang', storedLang === 'zh' ? 'zh-CN' : 'en');
-          if (storedLang === 'zh') r.classList.add('i18n-pending');
+        var sl = localStorage.getItem('tm-lang');
+        if (sl === 'zh' || sl === 'en') {
+          r.setAttribute('data-lang', sl);
+          r.setAttribute('lang', sl === 'zh' ? 'zh-CN' : 'en');
+          if (sl === 'zh') r.classList.add('i18n-pending');
         }
       } catch (e) {
         if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -33,7 +33,6 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <!-- Fixed minimal nav (56px) -->
   <header class="nav" role="banner">
     <div class="wrap nav-inner">
       <a href="#top" class="brand" data-slide-jump="0" aria-label="Token Maxxing">
@@ -43,10 +42,11 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#quotas" data-slide-jump="1" data-i18n="nav.quotas">Quotas</a>
-        <a href="#heatmap" data-slide-jump="2" data-i18n="nav.heatmap">Heatmap</a>
-        <a href="#distribution" data-slide-jump="3" data-i18n="nav.dist">Distribution</a>
-        <a href="#platforms" data-slide-jump="4" data-i18n="nav.platforms">Platforms</a>
-        <a href="#install" data-slide-jump="5" data-i18n="nav.install">Install</a>
+        <a href="#dispatch" data-slide-jump="2" data-i18n="nav.dispatch">Dispatch</a>
+        <a href="#heatmap" data-slide-jump="3" data-i18n="nav.heatmap">Heatmap</a>
+        <a href="#distribution" data-slide-jump="4" data-i18n="nav.dist">Distribution</a>
+        <a href="#platforms" data-slide-jump="5" data-i18n="nav.platforms">Platforms</a>
+        <a href="#install" data-slide-jump="6" data-i18n="nav.install">Install</a>
       </nav>
 
       <div class="nav-actions">
@@ -75,14 +75,14 @@
     </div>
   </header>
 
-  <!-- Right-edge slide progress rail (desktop) -->
   <aside class="slide-rail" aria-label="Slide navigation">
     <button type="button" class="rail-tick is-active" data-slide-jump="0" aria-current="true"><span class="rail-tip" data-i18n="rail.0">Overview</span></button>
     <button type="button" class="rail-tick" data-slide-jump="1"><span class="rail-tip" data-i18n="rail.1">Quotas</span></button>
-    <button type="button" class="rail-tick" data-slide-jump="2"><span class="rail-tip" data-i18n="rail.2">Heatmap</span></button>
-    <button type="button" class="rail-tick" data-slide-jump="3"><span class="rail-tip" data-i18n="rail.3">Distribution</span></button>
-    <button type="button" class="rail-tick" data-slide-jump="4"><span class="rail-tip" data-i18n="rail.4">Platforms</span></button>
-    <button type="button" class="rail-tick" data-slide-jump="5"><span class="rail-tip" data-i18n="rail.5">Install</span></button>
+    <button type="button" class="rail-tick" data-slide-jump="2"><span class="rail-tip" data-i18n="rail.2">Dispatch</span></button>
+    <button type="button" class="rail-tick" data-slide-jump="3"><span class="rail-tip" data-i18n="rail.3">Heatmap</span></button>
+    <button type="button" class="rail-tick" data-slide-jump="4"><span class="rail-tip" data-i18n="rail.4">Distribution</span></button>
+    <button type="button" class="rail-tick" data-slide-jump="5"><span class="rail-tip" data-i18n="rail.5">Platforms</span></button>
+    <button type="button" class="rail-tick" data-slide-jump="6"><span class="rail-tip" data-i18n="rail.6">Install</span></button>
   </aside>
 
   <main id="deck" class="deck">
@@ -90,30 +90,26 @@
     <section id="top" class="slide slide-hero hero-surface is-entered" data-slide="0">
       <div class="wrap slide-inner hero-inner">
         <div class="hero-copy anim-stagger">
-          <div class="eyebrow" data-i18n="hero.eyebrow">Antigravity MCP App · Open source</div>
-          <h1 class="hero-title" data-i18n-html="hero.title">Every AI CLI quota, token and dollar.<br><span class="hl">One local glance.</span></h1>
-          <p class="hero-pitch" data-i18n="hero.pitch">Live 5-hour, weekly and monthly quotas for Antigravity, Codex, Claude Code and Kimi, read with zero-token probes — your logs never leave the machine.</p>
+          <div class="eyebrow" data-i18n="hero.eyebrow">Antigravity MCP App + Optional Dispatch Skill</div>
+          <h1 class="hero-title" data-i18n-html="hero.title">See every AI CLI quota.<br><span class="hl">Route work where quota is fresh.</span></h1>
+          <p class="hero-pitch" data-i18n="hero.pitch">Token Maxxing tracks live 0-token quotas, heatmaps and costs locally. Pair it with the optional Dispatch skill to route tasks safely with model locks and sandboxes.</p>
           <div class="hero-ctas">
-            <a href="#install" data-slide-jump="5" class="btn btn-primary">
+            <a href="#install" data-slide-jump="6" class="btn btn-primary">
               <span data-i18n="hero.ctaInstall">Install in 30 seconds</span>
             </a>
-            <a href="https://github.com/ghostLLC/token-maxxing" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-              <span data-i18n="hero.ctaGithub">View on GitHub</span>
+            <a href="#dispatch" data-slide-jump="2" class="btn btn-secondary">
+              <span data-i18n="hero.ctaDispatch">Try quota-aware routing</span>
             </a>
           </div>
-          <p class="hero-meta" data-i18n="hero.meta">MIT · Node 20+ · No account, no telemetry · Synthetic demo data</p>
+          <p class="hero-meta" data-i18n="hero.meta">MIT · Node 20+ · Local-first, zero telemetry · Preview demo with synthetic data</p>
         </div>
 
-        <!-- Compact Interactive Overview (pure DOM/SVG) -->
         <div class="stage-frame anim-item" style="--d:120ms" aria-label="Interactive dashboard overview">
           <div class="stage-bar">
             <span class="stage-fig">
               <span>FIG. 01</span>
               <span class="stage-fig-sep" aria-hidden="true">/</span>
-              <span data-i18n="stage.hint">Live overview · sample data</span>
+              <span data-i18n="stage.hint">Observe quotas → Dispatch → Guard burn</span>
             </span>
             <div class="stage-tips">
               <span data-i18n="stage.tipKpi">Click a KPI card to flip</span>
@@ -147,7 +143,7 @@
                 <div id="kpi-cost-spark" class="cost-spark" aria-hidden="true"></div>
               </article>
 
-              <button type="button" class="card ov-mini-heat" data-slide-jump="2" aria-label="Explore heatmap">
+              <button type="button" class="card ov-mini-heat" data-slide-jump="3" aria-label="Explore heatmap">
                 <div class="ov-mini-head">
                   <span class="mono-lbl" data-i18n="ov.heat">ACTIVITY · 26 WEEKS</span>
                   <span class="ov-jump" data-i18n="ov.open">Explore ›</span>
@@ -165,7 +161,7 @@
                 <div id="ov-quota-strip" class="ov-quota-strip"></div>
               </button>
 
-              <button type="button" class="card ov-panel" data-slide-jump="3" aria-label="Explore vendor distribution">
+              <button type="button" class="card ov-panel" data-slide-jump="4" aria-label="Explore vendor distribution">
                 <div class="ov-mini-head">
                   <span class="mono-lbl" data-i18n="ov.vendors">VENDOR SHARE · TOKEN &amp; COST</span>
                   <span class="ov-jump" data-i18n="ov.open">Explore ›</span>
@@ -190,9 +186,9 @@
       <div class="wrap slide-inner">
         <div class="slide-head anim-item" style="--d:0ms">
           <div>
-            <span class="kicker" data-i18n="s1.kicker">01 · Live quotas</span>
+            <span class="kicker" data-i18n="s1.kicker">01 · Observe quotas</span>
             <h2 class="sec-title" data-i18n="s1.title">CLI names fill like liquid buckets.</h2>
-            <p class="sec-sub" data-i18n="s1.sub">Each brand wordmark fills bottom-up with its remaining 5-hour quota, paired with weekly or monthly windows and live reset countdowns.</p>
+            <p class="sec-sub" data-i18n="s1.sub">Each wordmark fills bottom-up with remaining 5-hour quota, paired with weekly or monthly windows. Scenarios sync live into the Dispatch router next.</p>
           </div>
           <div id="scenario-switcher" class="seg-group" role="group" data-i18n-attr="aria-label:s1.scenarioAria">
             <button type="button" class="seg-btn" data-scenario="fresh" aria-pressed="false" data-i18n="s1.fresh">Fresh cycle</button>
@@ -203,16 +199,60 @@
 
         <div id="quota-grid" class="quota-grid-lg anim-item" style="--d:90ms"></div>
 
-        <p class="slide-note anim-item" style="--d:160ms" data-i18n="s1.note">Zero-token probes read existing local CLI auth. Click any card to replay its liquid fill, or switch scenarios above.</p>
+        <p class="slide-note anim-item" style="--d:160ms" data-i18n="s1.note">Zero-token probes read existing local CLI auth. Try “Heavy sprint” then scroll down to watch Dispatch catch low Claude quota.</p>
       </div>
     </section>
 
-    <!-- SLIDE 2: HUGE 3-Mode Heatmap + Synced 24h / Multi-Day Stacked Bar Chart -->
-    <section id="heatmap" class="slide" data-slide="2">
+    <!-- SLIDE 2: NEW Interactive Quota-Aware CLI Dispatch (Optional Companion Skill) -->
+    <section id="dispatch" class="slide" data-slide="2">
       <div class="wrap slide-inner">
         <div class="slide-head anim-item" style="--d:0ms">
           <div>
-            <span class="kicker" data-i18n="s2.kicker">02 · Activity</span>
+            <span class="kicker" data-i18n="s2d.kicker">02 · Optional skill · External CLI Dispatch</span>
+            <h2 class="sec-title" data-i18n="s2d.title">Route tasks where quota is fresh.</h2>
+            <p class="sec-sub" data-i18n="s2d.sub">Antigravity reads live quota first, locks model tiers and sandbox flags, then returns verified diffs without leaving your chat.</p>
+          </div>
+          <div id="task-router" class="seg-group" role="group" data-i18n-attr="aria-label:s2d.taskAria">
+            <button type="button" class="seg-btn is-active" data-task="review" aria-pressed="true" data-i18n="s2d.tReview">Code Review</button>
+            <button type="button" class="seg-btn" data-task="arch" aria-pressed="false" data-i18n="s2d.tArch">Deep Architecture</button>
+            <button type="button" class="seg-btn" data-task="refactor" aria-pressed="false" data-i18n="s2d.tRefactor">1M Context Refactor</button>
+          </div>
+        </div>
+
+        <div id="dispatch-flow" class="dispatch-flow anim-item" style="--d:80ms"></div>
+
+        <div class="guardrail-grid anim-item" style="--d:150ms">
+          <article class="card guard-card">
+            <span class="pillar-num">01</span>
+            <div>
+              <h3 data-i18n="s2d.g1.t">Model Burn Lock</h3>
+              <p data-i18n="s2d.g1.b">Pins approved cost-safe tiers and blocks high-multiplier fast-burn models by default.</p>
+            </div>
+          </article>
+          <article class="card guard-card">
+            <span class="pillar-num">02</span>
+            <div>
+              <h3 data-i18n="s2d.g2.t">Least-Privilege Sandbox</h3>
+              <p data-i18n="s2d.g2.b">Reviews run read-only; architecture stays in plan mode; edits require scoped workspace-write.</p>
+            </div>
+          </article>
+          <article class="card guard-card">
+            <span class="pillar-num">03</span>
+            <div>
+              <h3 data-i18n="s2d.g3.t">Session Resume &amp; Anti-Recursion</h3>
+              <p data-i18n="s2d.g3.b">Resumes shared CLI/desktop sessions cleanly and sets EXTERNAL_CLI_DISPATCH_ACTIVE=1 against loops.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: HUGE 3-Mode Heatmap + Synced Stacked Bar Chart -->
+    <section id="heatmap" class="slide" data-slide="3">
+      <div class="wrap slide-inner">
+        <div class="slide-head anim-item" style="--d:0ms">
+          <div>
+            <span class="kicker" data-i18n="s2.kicker">03 · Activity</span>
             <h2 class="sec-title" data-i18n="s2.title">Three zoom levels. Down to the hour.</h2>
             <p class="sec-sub" data-i18n="s2.sub">Click blank space to cycle Day, Week and Month. Click any active cell to inspect its stacked bar breakdown below.</p>
           </div>
@@ -261,12 +301,12 @@
       </div>
     </section>
 
-    <!-- SLIDE 3: HUGE Vendor-Clustered Token & API-Equivalent Cost Donuts -->
-    <section id="distribution" class="slide" data-slide="3">
+    <!-- SLIDE 4: HUGE Vendor-Clustered SVG Donuts -->
+    <section id="distribution" class="slide" data-slide="4">
       <div class="wrap slide-inner">
         <div class="slide-head anim-item" style="--d:0ms">
           <div>
-            <span class="kicker" data-i18n="s3.kicker">03 · Distribution</span>
+            <span class="kicker" data-i18n="s3.kicker">04 · Distribution</span>
             <h2 class="sec-title" data-i18n="s3.title">Tokens &amp; cost, clustered by vendor.</h2>
             <p class="sec-sub" data-i18n="s3.sub">Hover any arc, row or vendor pill to isolate it across both rings and drill into individual models in place. Centers stay strictly numeric.</p>
           </div>
@@ -286,12 +326,12 @@
       </div>
     </section>
 
-    <!-- SLIDE 4: Local-First Zero-Token Pillars + Supported CLIs Matrix -->
-    <section id="platforms" class="slide" data-slide="4">
+    <!-- SLIDE 5: Privacy Pillars & Supported CLIs Matrix (5 columns w/ Dispatch Guardrails) -->
+    <section id="platforms" class="slide" data-slide="5">
       <div class="wrap slide-inner">
         <div class="slide-head anim-item" style="--d:0ms">
           <div>
-            <span class="kicker" data-i18n="s4.kicker">04 · Privacy &amp; platforms</span>
+            <span class="kicker" data-i18n="s4.kicker">05 · Privacy &amp; platforms</span>
             <h2 class="sec-title" data-i18n="s4.title">Four CLIs. Nothing leaves your machine.</h2>
           </div>
         </div>
@@ -321,7 +361,8 @@
                 <th scope="col" data-i18n="plat.col.cli">CLI</th>
                 <th scope="col" data-i18n="plat.col.quota">Live quota</th>
                 <th scope="col" data-i18n="plat.col.windows">Windows</th>
-                <th scope="col" data-i18n="plat.col.usage">Token &amp; cost history</th>
+                <th scope="col" data-i18n="plat.col.usage">Token history</th>
+                <th scope="col" data-i18n="plat.col.guard">Dispatch guardrails</th>
               </tr>
             </thead>
             <tbody>
@@ -330,45 +371,53 @@
                 <td data-label-en="Live quota" data-label-zh="实时额度" data-i18n="plat.agy.src">Built-in usage probe</td>
                 <td data-label-en="Windows" data-label-zh="额度窗口"><span class="win-tags"><span class="win-tag" data-i18n="plat.w5h">5h</span><span class="win-tag" data-i18n="plat.wweek">Weekly</span></span></td>
                 <td data-label-en="History" data-label-zh="用量历史" data-i18n="plat.local">Local session logs</td>
+                <td data-label-en="Guardrails" data-label-zh="调度护栏" data-i18n="plat.agy.g">Host orchestrator · quota check</td>
               </tr>
               <tr>
                 <th scope="row">ChatGPT / Codex</th>
                 <td data-label-en="Live quota" data-label-zh="实时额度" data-i18n="plat.codex.src">Read-only quota endpoint</td>
                 <td data-label-en="Windows" data-label-zh="额度窗口"><span class="win-tags"><span class="win-tag" data-i18n="plat.w5h">5h</span><span class="win-tag" data-i18n="plat.wweek">Weekly</span></span></td>
                 <td data-label-en="History" data-label-zh="用量历史" data-i18n="plat.local">Local session logs</td>
+                <td data-label-en="Guardrails" data-label-zh="调度护栏" data-i18n="plat.codex.g">Locked standard · read-only</td>
               </tr>
               <tr>
                 <th scope="row">Claude Code</th>
-                <td data-label-en="Live quota" data-label-zh="实时额度" data-i18n="plat.claude.src">Read-only OAuth usage endpoint</td>
+                <td data-label-en="Live quota" data-label-zh="实时额度" data-i18n="plat.claude.src">Read-only OAuth usage API</td>
                 <td data-label-en="Windows" data-label-zh="额度窗口"><span class="win-tags"><span class="win-tag" data-i18n="plat.w5h">5h</span><span class="win-tag" data-i18n="plat.wweek">Weekly</span></span></td>
                 <td data-label-en="History" data-label-zh="用量历史" data-i18n="plat.local">Local session logs</td>
+                <td data-label-en="Guardrails" data-label-zh="调度护栏" data-i18n="plat.claude.g">Opus/Sonnet lock · plan mode</td>
               </tr>
               <tr>
                 <th scope="row">Kimi</th>
-                <td data-label-en="Live quota" data-label-zh="实时额度" data-i18n="plat.kimi.src">Read-only coding usage endpoint</td>
+                <td data-label-en="Live quota" data-label-zh="实时额度" data-i18n="plat.kimi.src">Read-only coding usage API</td>
                 <td data-label-en="Windows" data-label-zh="额度窗口"><span class="win-tags"><span class="win-tag" data-i18n="plat.w5h">5h</span><span class="win-tag" data-i18n="plat.wmonth">Monthly</span></span></td>
                 <td data-label-en="History" data-label-zh="用量历史" data-i18n="plat.local">Local session logs</td>
+                <td data-label-en="Guardrails" data-label-zh="调度护栏" data-i18n="plat.kimi.g">No 2× highspeed · resume ready</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="slide-note anim-item" style="--d:190ms" data-i18n="plat.note">DeepSeek and other models invoked through these CLIs appear in the vendor donuts automatically.</p>
+        <p class="slide-note anim-item" style="--d:190ms" data-i18n="plat.note">DeepSeek and Cursor work cleanly as extensible dispatch adapters, and models invoked through these CLIs appear in the vendor donuts automatically.</p>
       </div>
     </section>
 
-    <!-- SLIDE 5: 30-Second Quick Install + Minimal Footer -->
-    <section id="install" class="slide slide-install" data-slide="5">
+    <!-- SLIDE 6: Modular Quick Install + Minimal Footer -->
+    <section id="install" class="slide slide-install" data-slide="6">
       <div class="wrap slide-inner install-shell">
         <div class="install-center anim-item" style="--d:0ms">
           <div class="install-grid">
             <div>
-              <span class="kicker" data-i18n="inst.kicker">05 · Quick install</span>
-              <h2 class="sec-title" data-i18n="inst.title">Up and running in 30 seconds.</h2>
-              <p class="install-body" data-i18n="inst.body">Clone into your Antigravity plugins folder, install, build. Then enable Token Maxxing in Settings → Plugins and ask for your dashboard.</p>
-              <ol class="steps">
-                <li><span class="step-num">01</span><span data-i18n="inst.s1">Clone &amp; build</span></li>
-                <li><span class="step-num">02</span><span data-i18n="inst.s2">Enable the plugin in Antigravity</span></li>
-                <li><span class="step-num">03</span><span data-i18n="inst.s3">Ask: “Open Token Maxxing”</span></li>
+              <span class="kicker" data-i18n="inst.kicker">06 · Quick install</span>
+              <h2 class="sec-title" data-i18n="inst.title">Start with the dashboard. Add dispatch anytime.</h2>
+              <p class="install-body" data-i18n="inst.body">Token Maxxing runs standalone as an Antigravity MCP App. Add the optional External CLI Dispatch skill whenever you want quota-aware task routing.</p>
+              <div id="scope-switcher" class="seg-group scope-seg" role="group" data-i18n-attr="aria-label:inst.scopeAria">
+                <button type="button" class="seg-btn is-active" data-scope="dash" aria-pressed="true" data-i18n="inst.scopeDash">Dashboard only</button>
+                <button type="button" class="seg-btn" data-scope="both" aria-pressed="false" data-i18n="inst.scopeBoth">Dashboard + Dispatch skill</button>
+              </div>
+              <ol id="install-steps" class="steps">
+                <li><span class="step-num">01</span><span data-i18n="inst.s1">Clone &amp; build plugin</span></li>
+                <li><span class="step-num">02</span><span data-i18n="inst.s2">Enable Token Maxxing in Antigravity</span></li>
+                <li><span class="step-num">03</span><span id="inst-step-3" data-i18n="inst.s3">Ask: “Open Token Maxxing”</span></li>
               </ol>
               <p class="install-req" data-i18n="inst.req">Requires Node.js 20+ (22+ recommended) and at least one supported CLI signed in.</p>
             </div>
@@ -379,7 +428,7 @@
                   <button type="button" role="tab" class="os-tab is-active" data-os-tab="unix" aria-selected="true" tabindex="0">macOS / Linux</button>
                   <button type="button" role="tab" class="os-tab" data-os-tab="win" aria-selected="false" tabindex="-1">Windows</button>
                 </div>
-                <button type="button" class="copy-btn" data-copy-target="cmd-unix" id="copy-install-btn">
+                <button type="button" class="copy-btn" data-copy-target="cmd-active" id="copy-install-btn">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
@@ -388,12 +437,7 @@
                 </button>
               </div>
               <div class="term-body">
-                <pre id="cmd-unix" data-os-panel="unix"><span class="term-line"><span class="prompt">$ </span><span class="cmd">git clone</span> https://github.com/ghostLLC/token-maxxing.git ~/.gemini/config/plugins/token-dashboard</span>
-<span class="term-line"><span class="prompt">$ </span><span class="cmd">cd</span> ~/.gemini/config/plugins/token-dashboard</span>
-<span class="term-line"><span class="prompt">$ </span><span class="cmd">npm ci</span> &amp;&amp; <span class="cmd">npm run build:ui</span></span></pre>
-                <pre id="cmd-win" data-os-panel="win" hidden><span class="term-line"><span class="prompt">&gt; </span><span class="cmd">git clone</span> https://github.com/ghostLLC/token-maxxing.git "$env:USERPROFILE\.gemini\config\plugins\token-dashboard"</span>
-<span class="term-line"><span class="prompt">&gt; </span><span class="cmd">cd</span> "$env:USERPROFILE\.gemini\config\plugins\token-dashboard"</span>
-<span class="term-line"><span class="prompt">&gt; </span><span class="cmd">npm ci</span>; <span class="cmd">npm run build:ui</span></span></pre>
+                <pre id="cmd-active"></pre>
               </div>
             </div>
           </div>
@@ -404,17 +448,16 @@
             <span class="foot-brand">
               <img src="./assets/logo.svg" alt="" width="18" height="18">
               <span>Token Maxxing</span>
-              <span class="foot-tag" data-i18n="foot.tag">Local-first AI CLI usage dashboard.</span>
+              <span class="foot-tag" data-i18n="foot.tag">Local-first AI CLI observability &amp; optional dispatch.</span>
             </span>
             <div class="foot-links">
               <a href="https://github.com/ghostLLC/token-maxxing/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="foot.license">MIT License</a>
               <a href="https://github.com/ghostLLC/token-maxxing" target="_blank" rel="noopener noreferrer" data-i18n="foot.source">Source</a>
               <a href="https://github.com/ghostLLC/token-maxxing/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="foot.security">Security</a>
               <a href="https://github.com/ghostLLC/token-maxxing/issues" target="_blank" rel="noopener noreferrer" data-i18n="foot.issues">Issues</a>
-              <a href="https://github.com/ghostLLC/token-maxxing/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer">简体中文 README</a>
             </div>
           </div>
-          <p class="foot-disclaimer" data-i18n="foot.disclaimer">Not affiliated with Google, OpenAI, Anthropic, Moonshot AI or DeepSeek. Demo figures on this page are synthetic.</p>
+          <p class="foot-disclaimer" data-i18n="foot.disclaimer">Not affiliated with Google, OpenAI, Anthropic, Moonshot AI or DeepSeek. Demo figures and dispatch commands are synthetic.</p>
         </footer>
       </div>
     </section>

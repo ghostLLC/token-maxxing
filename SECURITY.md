@@ -10,6 +10,10 @@ Token Maxxing runs entirely on your local machine as an Antigravity MCP App plug
 - **Credential handling:** OAuth bearer tokens are never logged, never passed on command-line arguments (proxy curl uses stdin config `-K -`), and error strings redact bearer tokens, `sk-*` keys, and JSON token fields.
 - **Local cache files:** `.dashboard-snapshot.json` and `.cursor-about-cache.json` stay strictly on disk and are excluded by `.gitignore`.
 
+## Optional Companion Skill Guardrails
+
+The optional `skills/external-cli-dispatch` wrapper scripts apply defensive guardrails when delegating tasks to local CLIs: every wrapper sets `EXTERNAL_CLI_DISPATCH_ACTIVE=1` on child processes and refuses to run if already set (preventing recursive delegation), defaults to least-privilege sandboxes/modes (`read-only`, `plan`, or `default`), enforces explicit model-burn locks (requiring opt-in flags such as `-AllowAstra`, `-AllowOtherModel`, or `-Fast` for higher-cost tiers), and uses only existing local CLI credentials with no hardcoded proxy URLs or external relay services.
+
 ## Environment Overrides
 
 - `AGY_BIN` — custom path to the `agy` binary

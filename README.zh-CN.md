@@ -113,6 +113,21 @@ npm run build:ui
 
 </details>
 
+## 可选配套 Skill（`skills/external-cli-dispatch`）
+
+Token Maxxing 可作为独立 Antigravity MCP App 使用。如果希望进一步按实时额度余量将任务派发给本机各编码 CLI，可一并安装仓库内置的可选配套 Skill（[`skills/external-cli-dispatch/SKILL.md`](skills/external-cli-dispatch/SKILL.md)）：
+
+- **按额度选型：** 先看清 5 小时 / 周度 / 月度余量，再派发给 Codex、Claude Code、Kimi Code 或可扩展适配器（Cursor CLI、DeepSeek Harness）。
+- **护栏化封装脚本：** 默认启用模型防误烧锁、最小权限沙箱（`read-only` / `plan` / `default`）、UTF-8 `-PromptFile` 输入、会话续接以及 `EXTERNAL_CLI_DISPATCH_ACTIVE=1` 防递归保护。
+
+```bash
+# macOS / Linux（在已克隆的插件目录内执行）
+cp -r ./skills/external-cli-dispatch ~/.agents/skills/
+
+# Windows (PowerShell)
+Copy-Item -Recurse .\skills\external-cli-dispatch "$env:USERPROFILE\.agents\skills\"
+```
+
 ## 隐私与安全
 
 Token Maxxing 完全通过本地 MCP stdio 在你的设备内运行：**零遥测**、不发起任何模型推理调用、以只读方式打开本地 SQLite 数据库，也不会向任何外部服务上传凭证、提示词或会话标题。本地快照缓存（`.dashboard-snapshot.json`、`.cursor-about-cache.json`）仅存放在本机磁盘且已写入 `.gitignore`。

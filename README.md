@@ -113,6 +113,21 @@ Reload Antigravity, enable **Token Maxxing** in the Plugins Manager, and open it
 
 </details>
 
+## Optional Companion Skill (`skills/external-cli-dispatch`)
+
+Token Maxxing runs standalone as an Antigravity MCP App. If you also want quota-aware task delegation from Antigravity to your local coding CLIs, install the bundled companion skill ([`skills/external-cli-dispatch/SKILL.md`](skills/external-cli-dispatch/SKILL.md)):
+
+- **Quota-first routing:** Check remaining 5h/weekly/monthly windows before delegating to Codex, Claude Code, Kimi Code, or extensible adapters (Cursor CLI, DeepSeek Harness).
+- **Policy-locked wrappers:** Enforce default model-burn locks, least-privilege sandboxes (`read-only` / `plan` / `default`), UTF-8 `-PromptFile` input, session resume, and `EXTERNAL_CLI_DISPATCH_ACTIVE=1` anti-recursion protection.
+
+```bash
+# macOS / Linux (after cloning the repo into ~/.gemini/config/plugins/token-dashboard)
+cp -r ./skills/external-cli-dispatch ~/.agents/skills/
+
+# Windows (PowerShell)
+Copy-Item -Recurse .\skills\external-cli-dispatch "$env:USERPROFILE\.agents\skills\"
+```
+
 ## Privacy & Security
 
 Token Maxxing runs strictly on your machine over MCP stdio. It sends **zero telemetry**, never makes model-inference calls to check quotas, opens local SQLite databases read-only, and never uploads credentials, prompts, or session titles to any external service. Local snapshot caches (`.dashboard-snapshot.json`, `.cursor-about-cache.json`) remain on disk and are gitignored.
