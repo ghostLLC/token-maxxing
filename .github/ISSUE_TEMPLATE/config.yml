@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions
+    url: https://github.com/ghostLLC/token-maxxing/discussions
+    about: Ask questions, discuss new CLI adapters, or share your multi-CLI workflow.
+  - name: Live Interactive Showcase
+    url: https://ghostllc.github.io/token-maxxing/
+    about: Explore the interactive dashboard demo and 30-second setup guide.

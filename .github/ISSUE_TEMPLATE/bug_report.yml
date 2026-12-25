@@ -1,0 +1,52 @@
+name: Bug Report
+description: Report a CLI quota probe, session scanner, or dashboard UI issue
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue with Token Maxxing. Please remove any OAuth tokens, API keys, emails, or personal paths before submitting.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js Version
+      description: Output of `node -v`
+      placeholder: v22.14.0
+    validations:
+      required: true
+  - type: checkboxes
+    id: cli
+    attributes:
+      label: Affected Area / CLI
+      options:
+        - label: Antigravity (`agy`)
+        - label: OpenAI Codex (`codex`)
+        - label: Claude Code (`claude`)
+        - label: Kimi CLI (`kimi`)
+        - label: External CLI Dispatch Skill
+        - label: Dashboard UI
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior, expected behavior, and steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized Error Output / Logs
+      description: Paste any relevant stderr, CLI output, or browser console errors.
+      placeholder: Remove any OAuth tokens, API keys, emails, or personal paths before pasting.
+      render: shell
