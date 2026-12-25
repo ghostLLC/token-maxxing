@@ -273,7 +273,7 @@
   var VENDOR_META = {
     kimi: { label: 'Kimi', swatch: 'var(--vc-kimi-0)', shades: ['var(--vc-kimi-0)', 'var(--vc-kimi-2)'] },
     gemini: { label: 'Gemini', swatch: 'var(--vc-gemini-1)', shades: ['var(--vc-gemini-0)', 'var(--vc-gemini-1)', 'var(--vc-gemini-2)', 'var(--vc-gemini-3)', 'var(--vc-gemini-4)'] },
-    gpt: { label: 'GPT', swatch: 'var(--vc-gpt-1)', shades: ['var(--vc-gpt-0)', 'var(--vc-gpt-1)', 'var(--vc-gpt-2)', 'var(--vc-gpt-3)'] },
+    gpt: { label: 'GPT', swatch: 'var(--vc-gpt-2)', shades: ['var(--vc-gpt-0)', 'var(--vc-gpt-1)', 'var(--vc-gpt-2)', 'var(--vc-gpt-3)'] },
     claude: { label: 'Claude', swatch: 'var(--vc-claude-1)', shades: ['var(--vc-claude-0)', 'var(--vc-claude-1)', 'var(--vc-claude-2)'] },
     deepseek: { label: 'DeepSeek', swatch: 'var(--vc-deepseek-0)', shades: ['var(--vc-deepseek-0)', 'var(--vc-deepseek-1)'] }
   };

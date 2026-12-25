@@ -42,10 +42,10 @@
   --btn-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 1px 2px rgba(15, 23, 42, 0.16);
   --btn-ghost-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(15, 23, 42, 0.05);
 
-  --p-agy: #3b82f6;
-  --p-codex: #10b981;
-  --p-claude: #d97757;
-  --p-kimi: #8b5cf6;
+  --p-agy: var(--vc-gemini-1);
+  --p-codex: var(--vc-gpt-2);
+  --p-claude: var(--vc-claude-1);
+  --p-kimi: var(--vc-kimi-0);
 
   --hm-l0: #e8ecf2;
   --hm-l1: #bfdbfe;
@@ -55,8 +55,8 @@
 
   --bucket-empty: #d6dbe5;
   --brand-chatgpt: #5f6775;
-  --brand-claude: #dc6b3f;
-  --brand-kimi: #111318;
+  --brand-claude: var(--vc-claude-1);
+  --brand-kimi: var(--vc-kimi-0);
 
   --vc-kimi-0: #111318; --vc-kimi-1: #2f3542; --vc-kimi-2: #525968;
   --vc-gpt-0: #3d4553; --vc-gpt-1: #5a6475; --vc-gpt-2: #7d8797; --vc-gpt-3: #a6b0be;
@@ -102,7 +102,7 @@ html[data-theme="dark"] {
 
   --hm-l0: #1b212c; --hm-l1: #93c5fd; --hm-l2: #60a5fa; --hm-l3: #2563eb; --hm-l4: #1e40af;
   --bucket-empty: #2c3342;
-  --brand-chatgpt: #a2aab9; --brand-claude: #eb865c; --brand-kimi: #f3f5f8;
+  --brand-chatgpt: #a2aab9;
 
   --vc-kimi-0: #f3f6fa; --vc-kimi-1: #d4dce8; --vc-kimi-2: #a8b4c7;
   --vc-gpt-0: #525c6e; --vc-gpt-1: #707b8f; --vc-gpt-2: #939eb0; --vc-gpt-3: #b7c0cf;

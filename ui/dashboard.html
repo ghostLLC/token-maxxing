@@ -36,12 +36,12 @@
       --warn: var(--color-text-warning, #d97706);
       --danger: var(--color-text-danger, #dc2626);
 
-      --p-agy: #3b82f6;
-      --p-codex: #10b981;
-      --p-claude: #d97757;
-      --p-kimi: #8b5cf6;
-      --p-dsh: #06b6d4;
-      --p-cursor: #f59e0b;
+      --p-agy: var(--vc-gemini-1);
+      --p-codex: var(--vc-gpt-2);
+      --p-claude: var(--vc-claude-1);
+      --p-kimi: var(--vc-kimi-0);
+      --p-dsh: var(--vc-deepseek-0);
+      --p-cursor: var(--brand-cursor);
 
       --seg-cache: #3b82f6;
       --seg-input: #f59e0b;
@@ -57,7 +57,7 @@
       /* Brand title colors & liquid-bucket empty tone */
       --bucket-empty: #d6dbe5;
       --brand-chatgpt: #636b78;
-      --brand-claude: #dc6b3f;
+      --brand-claude: #cf5421;
       --brand-kimi: #111318;
       --brand-deepseek: #4d6bfe;
       --brand-cursor: #111318;
@@ -116,8 +116,8 @@
         --hm-l4: #1e40af;
         --bucket-empty: #2f3545;
         --brand-chatgpt: #9ea6b5;
-        --brand-claude: #eb865c;
-        --brand-kimi: #f3f5f8;
+        --brand-claude: #eb7842;
+        --brand-kimi: #f3f6fa;
         --brand-deepseek: #6b88ff;
         --brand-cursor: #f3f5f8;
         --vc-kimi-0: #f3f6fa;
@@ -170,8 +170,8 @@
         --hm-l4: light-dark(#1e3a8a, #1e40af);
         --bucket-empty: light-dark(#d6dbe5, #2f3545);
         --brand-chatgpt: light-dark(#636b78, #9ea6b5);
-        --brand-claude: light-dark(#dc6b3f, #eb865c);
-        --brand-kimi: light-dark(#111318, #f3f5f8);
+        --brand-claude: light-dark(#cf5421, #eb7842);
+        --brand-kimi: light-dark(#111318, #f3f6fa);
         --brand-deepseek: light-dark(#4d6bfe, #6b88ff);
         --brand-cursor: light-dark(#111318, #f3f5f8);
         --vc-kimi-0: light-dark(#111318, #f3f6fa);
@@ -1884,10 +1884,10 @@
       white-space: nowrap;
     }
     .tag.antigravity { background: color-mix(in srgb, var(--p-agy) 14%, transparent); color: var(--p-agy); }
-    .tag.codex { background: color-mix(in srgb, var(--p-codex) 14%, transparent); color: var(--p-codex); }
-    .tag.claude { background: color-mix(in srgb, var(--p-claude) 15%, transparent); color: var(--p-claude); }
-    .tag.kimi { background: color-mix(in srgb, var(--p-kimi) 14%, transparent); color: var(--p-kimi); }
-    .tag.dsh { background: color-mix(in srgb, var(--p-dsh) 14%, transparent); color: var(--p-dsh); }
+    .tag.codex { background: color-mix(in srgb, var(--p-codex) 16%, transparent); color: var(--brand-chatgpt); }
+    .tag.claude { background: color-mix(in srgb, var(--p-claude) 15%, transparent); color: var(--brand-claude); }
+    .tag.kimi { background: color-mix(in srgb, var(--p-kimi) 12%, transparent); color: var(--p-kimi); }
+    .tag.dsh { background: color-mix(in srgb, var(--p-dsh) 14%, transparent); color: var(--brand-deepseek); }
 
     .title-cell {
       display: flex;
