@@ -54,6 +54,9 @@
   --hm-l4: #1e3a8a;
 
   --bucket-empty: #d6dbe5;
+  --brand-agy-from: #3b82f6;
+  --brand-agy-mid: #5b4ee6;
+  --brand-agy-to: #8b5cf6;
   --brand-chatgpt: #5f6775;
   --brand-claude: var(--vc-claude-1);
   --brand-kimi: var(--vc-kimi-0);
@@ -61,7 +64,7 @@
   --vc-kimi-0: #111318; --vc-kimi-1: #2f3542; --vc-kimi-2: #525968;
   --vc-gpt-0: #3d4553; --vc-gpt-1: #5a6475; --vc-gpt-2: #7d8797; --vc-gpt-3: #a6b0be;
   --vc-claude-0: #b53f14; --vc-claude-1: #df652e; --vc-claude-2: #f4ad7d;
-  --vc-gemini-0: #831843; --vc-gemini-1: #be185d; --vc-gemini-2: #db2777; --vc-gemini-3: #ec4899; --vc-gemini-4: #f9a8d4;
+  --vc-gemini-0: #3b2f9e; --vc-gemini-1: #5b4ee6; --vc-gemini-2: #7c6ff0; --vc-gemini-3: #a59cf7; --vc-gemini-4: #cfc9fc;
   --vc-deepseek-0: #1d4ed8; --vc-deepseek-1: #60a5fa;
 
   --grid-dot: rgba(15, 23, 42, 0.055);
@@ -102,12 +105,13 @@ html[data-theme="dark"] {
 
   --hm-l0: #1b212c; --hm-l1: #93c5fd; --hm-l2: #60a5fa; --hm-l3: #2563eb; --hm-l4: #1e40af;
   --bucket-empty: #2c3342;
+  --brand-agy-from: #60a5fa; --brand-agy-mid: #8175f5; --brand-agy-to: #a78bfa;
   --brand-chatgpt: #a2aab9;
 
   --vc-kimi-0: #f3f6fa; --vc-kimi-1: #d4dce8; --vc-kimi-2: #a8b4c7;
   --vc-gpt-0: #525c6e; --vc-gpt-1: #707b8f; --vc-gpt-2: #939eb0; --vc-gpt-3: #b7c0cf;
   --vc-claude-0: #c84b1c; --vc-claude-1: #ec753d; --vc-claude-2: #f9bd93;
-  --vc-gemini-0: #9d174d; --vc-gemini-1: #d62d78; --vc-gemini-2: #ec4899; --vc-gemini-3: #f472b6; --vc-gemini-4: #fbc6e1;
+  --vc-gemini-0: #4f43cc; --vc-gemini-1: #766cf2; --vc-gemini-2: #938af7; --vc-gemini-3: #b3acfa; --vc-gemini-4: #d4d0fd;
   --vc-deepseek-0: #2563eb; --vc-deepseek-1: #74b2fc;
 
   --grid-dot: rgba(255, 255, 255, 0.045);
@@ -322,7 +326,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .brand-empty { display: block; color: var(--bucket-empty); }
 .brand-liquid { position: absolute; inset: 0; display: block; pointer-events: none; clip-path: inset(var(--water-top, 100%) 0 0 0); transition: clip-path 720ms var(--ease-out); }
 .brand-bucket.no-anim .brand-liquid { transition: none; }
-.brand-agy .brand-liquid { background: linear-gradient(135deg, #f06595 0%, #b57cf6 42%, #3b82f6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-agy .brand-liquid { background: linear-gradient(135deg, var(--brand-agy-from) 0%, var(--brand-agy-mid) 50%, var(--brand-agy-to) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .brand-chatgpt .brand-liquid { color: var(--brand-chatgpt); }
 .brand-claude .brand-liquid { color: var(--brand-claude); }
 .brand-kimi .brand-liquid { color: var(--brand-kimi); }

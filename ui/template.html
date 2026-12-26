@@ -56,6 +56,9 @@
 
       /* Brand title colors & liquid-bucket empty tone */
       --bucket-empty: #d6dbe5;
+      --brand-agy-from: #3b82f6;
+      --brand-agy-mid: #5b4ee6;
+      --brand-agy-to: #8b5cf6;
       --brand-chatgpt: #636b78;
       --brand-claude: #cf5421;
       --brand-kimi: #111318;
@@ -78,11 +81,11 @@
       --vc-claude-2: #e06a33;
       --vc-claude-3: #ee884f;
       --vc-claude-4: #f7b68a;
-      --vc-gemini-0: #9d174d;
-      --vc-gemini-1: #db2777;
-      --vc-gemini-2: #ef5da0;
-      --vc-gemini-3: #f58ec0;
-      --vc-gemini-4: #fbc1dd;
+      --vc-gemini-0: #3b2f9e;
+      --vc-gemini-1: #5b4ee6;
+      --vc-gemini-2: #7c6ff0;
+      --vc-gemini-3: #a59cf7;
+      --vc-gemini-4: #cfc9fc;
       --vc-deepseek-0: #1d4ed8;
       --vc-deepseek-1: #3b82f6;
       --vc-deepseek-2: #60a5fa;
@@ -115,6 +118,9 @@
         --hm-l3: #2563eb;
         --hm-l4: #1e40af;
         --bucket-empty: #2f3545;
+        --brand-agy-from: #60a5fa;
+        --brand-agy-mid: #8175f5;
+        --brand-agy-to: #a78bfa;
         --brand-chatgpt: #9ea6b5;
         --brand-claude: #eb7842;
         --brand-kimi: #f3f6fa;
@@ -135,11 +141,11 @@
         --vc-claude-2: #eb7842;
         --vc-claude-3: #f3955c;
         --vc-claude-4: #f9bd93;
-        --vc-gemini-0: #be185d;
-        --vc-gemini-1: #e43f89;
-        --vc-gemini-2: #f472b6;
-        --vc-gemini-3: #f998c9;
-        --vc-gemini-4: #fbc6e1;
+        --vc-gemini-0: #4f43cc;
+        --vc-gemini-1: #766cf2;
+        --vc-gemini-2: #938af7;
+        --vc-gemini-3: #b3acfa;
+        --vc-gemini-4: #d4d0fd;
         --vc-deepseek-0: #2563eb;
         --vc-deepseek-1: #4b8df8;
         --vc-deepseek-2: #74b2fc;
@@ -169,6 +175,9 @@
         --hm-l3: light-dark(#2563eb, #2563eb);
         --hm-l4: light-dark(#1e3a8a, #1e40af);
         --bucket-empty: light-dark(#d6dbe5, #2f3545);
+        --brand-agy-from: light-dark(#3b82f6, #60a5fa);
+        --brand-agy-mid: light-dark(#5b4ee6, #8175f5);
+        --brand-agy-to: light-dark(#8b5cf6, #a78bfa);
         --brand-chatgpt: light-dark(#636b78, #9ea6b5);
         --brand-claude: light-dark(#cf5421, #eb7842);
         --brand-kimi: light-dark(#111318, #f3f6fa);
@@ -189,11 +198,11 @@
         --vc-claude-2: light-dark(#e06a33, #eb7842);
         --vc-claude-3: light-dark(#ee884f, #f3955c);
         --vc-claude-4: light-dark(#f7b68a, #f9bd93);
-        --vc-gemini-0: light-dark(#9d174d, #be185d);
-        --vc-gemini-1: light-dark(#db2777, #e43f89);
-        --vc-gemini-2: light-dark(#ef5da0, #f472b6);
-        --vc-gemini-3: light-dark(#f58ec0, #f998c9);
-        --vc-gemini-4: light-dark(#fbc1dd, #fbc6e1);
+        --vc-gemini-0: light-dark(#3b2f9e, #4f43cc);
+        --vc-gemini-1: light-dark(#5b4ee6, #766cf2);
+        --vc-gemini-2: light-dark(#7c6ff0, #938af7);
+        --vc-gemini-3: light-dark(#a59cf7, #b3acfa);
+        --vc-gemini-4: light-dark(#cfc9fc, #d4d0fd);
         --vc-deepseek-0: light-dark(#1d4ed8, #2563eb);
         --vc-deepseek-1: light-dark(#3b82f6, #4b8df8);
         --vc-deepseek-2: light-dark(#60a5fa, #74b2fc);
@@ -1147,7 +1156,7 @@
       .brand-liquid { transition: none; }
     }
     .brand-agy .brand-liquid {
-      background: linear-gradient(135deg, #f06595 0%, #b57cf6 42%, #3b82f6 100%);
+      background: linear-gradient(135deg, var(--brand-agy-from) 0%, var(--brand-agy-mid) 50%, var(--brand-agy-to) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
